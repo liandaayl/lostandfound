@@ -97,16 +97,16 @@ class AuthController extends Controller
         $emailDomain = $atPos !== false ? substr($email, $atPos + 1) : '';
 
         $kampus = Kampus::all()->first(function (Kampus $item) use ($emailDomain): bool {
-            $target = strtolower(trim($item->domain_email));
+            $target = ltrim(strtolower(trim((string) $item->domain_email)), '@');
 
-            return $emailDomain === $target || str_ends_with($emailDomain, '.'.$target);
+            return $target !== '' && ($emailDomain === $target || str_ends_with($emailDomain, '.'.$target));
         });
 
         if (! $kampus) {
             return back()
                 ->withInput($request->except(['password', 'password_confirmation']))
                 ->withErrors([
-                    'email' => 'Domain email Anda belum terdaftar sebagai kampus mitra LostFound Campus. Jika Anda masyarakat umum/tamu non-mahasiswa, Anda dapat mencari barang tanpa login dan melakukan klaim langsung di Posko Keamanan membawa KTP/SIM.',
+                    'email' => 'Domain email Anda belum terdaftar sebagai kampus mitra LostFound Campus. Gunakan email resmi kampus Anda.',
                 ]);
         }
 
@@ -122,9 +122,16 @@ class AuthController extends Controller
                 'id_kampus' => $kampus->id_kampus,
             ]);
         } catch (QueryException $e) {
+            $msg = $translator->toUserMessage($e);
+            $raw = (string) ($e->errorInfo[2] ?? $e->getMessage());
+            $field = str_contains($raw, 'uq_pengguna_nim_nip')
+                ? 'nim_nip'
+                : (str_contains($raw, 'uq_pengguna_email') ? 'email' : 'register');
+
             return back()
                 ->withInput($request->except(['password', 'password_confirmation']))
-                ->with('error', $translator->toUserMessage($e));
+                ->withErrors([$field => $msg])
+                ->with('error', $msg);
         }
 
         Auth::login($pengguna);

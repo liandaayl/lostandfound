@@ -20,22 +20,45 @@ class PengumumanUmumController extends Controller
     public function create(Request $request): View
     {
         $idKampus = $request->user()->id_kampus;
+        $statusFilter = trim((string) $request->query('status', ''));
+        if (! in_array($statusFilter, ['', 'Dicari', 'Sudah Ditemukan'], true)) {
+            $statusFilter = '';
+        }
 
         $lokasiList = GedungLokasi::where('id_kampus', $idKampus)
             ->orderBy('nama_gedung')
             ->orderBy('lantai_zona')
             ->get();
 
-        $daftarUmum = PengumumanHilang::with('lokasi')
-            ->where('id_kampus', $idKampus)
-            ->whereNull('id_pengguna')
+        $query = PengumumanHilang::with([
+            'lokasi',
+            'pengguna:id_pengguna,nama_lengkap,nim_nip,email',
+        ])
+            ->where('id_kampus', $idKampus);
+
+        if ($statusFilter !== '') {
+            $query->where('status_pengumuman', $statusFilter);
+        }
+
+        $daftarPengumuman = $query
+            ->orderByRaw("CASE WHEN status_pengumuman = 'Dicari' THEN 0 ELSE 1 END")
             ->orderByDesc('waktu_posting')
-            ->get();
+            ->paginate(7)
+            ->withQueryString();
+
+        $counts = [
+            'total' => PengumumanHilang::where('id_kampus', $idKampus)->count(),
+            'dicari' => PengumumanHilang::where('id_kampus', $idKampus)->where('status_pengumuman', 'Dicari')->count(),
+            'mahasiswa' => PengumumanHilang::where('id_kampus', $idKampus)->whereNotNull('id_pengguna')->count(),
+            'umum' => PengumumanHilang::where('id_kampus', $idKampus)->whereNull('id_pengguna')->count(),
+        ];
 
         return view('admin.pengumuman-umum', [
             'lokasiList' => $lokasiList,
             'kategoriList' => DomainKategori::KATEGORI_LIST,
-            'daftarUmum' => $daftarUmum,
+            'daftarPengumuman' => $daftarPengumuman,
+            'statusFilter' => $statusFilter,
+            'counts' => $counts,
         ]);
     }
 
@@ -94,6 +117,20 @@ class PengumumanUmumController extends Controller
         }
 
         return redirect()->route('admin.pengumuman-umum.create')
-            ->with('success', "Pengumuman kehilangan tamu ({$pengumuman->id_pengumuman}) berhasil dipublikasikan.");
+            ->with('success', "Pengumuman kehilangan ({$pengumuman->id_pengumuman}) berhasil dipublikasikan.");
+    }
+
+    public function markFound(Request $request, string $id): RedirectResponse
+    {
+        $pengumuman = PengumumanHilang::where('id_pengumuman', $id)
+            ->where('id_kampus', $request->user()->id_kampus)
+            ->firstOrFail();
+
+        $pengumuman->update([
+            'status_pengumuman' => 'Sudah Ditemukan',
+        ]);
+
+        return redirect()->route('admin.pengumuman-umum.create')
+            ->with('success', "Laporan \"{$pengumuman->nama_barang}\" ditandai Sudah Ditemukan.");
     }
 }

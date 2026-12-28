@@ -58,6 +58,18 @@
 
                     <div class="flex items-center justify-between py-3.5">
                         <div>
+                            <p class="text-xs font-medium text-slate-500">Laporan Hilang Aktif</p>
+                            <p class="mt-0.5 font-display text-2xl font-bold text-slate-900">
+                                {{ $kpi['hilang_aktif'] }} <span class="text-sm font-medium text-slate-500">dicari</span>
+                            </p>
+                        </div>
+                        <a href="{{ route('admin.pengumuman-umum.create') }}" class="text-xs font-semibold text-blue-600 hover:underline">
+                            Lihat &rarr;
+                        </a>
+                    </div>
+
+                    <div class="flex items-center justify-between py-3.5">
+                        <div>
                             <p class="text-xs font-medium text-slate-500">Mendekati Retensi</p>
                             <p class="mt-0.5 font-display text-2xl font-bold text-slate-900">
                                 {{ $kpi['mendekati_retensi'] }} <span class="text-sm font-medium text-slate-500">&le; 5 hari</span>
@@ -322,6 +334,43 @@
             @endif
         </section>
     </div>
+
+    <!-- Laporan Barang Hilang Mahasiswa & Tamu di Kampus Ini -->
+    <section class="tk-card rounded-2xl p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div>
+                <h2 class="font-display text-lg font-bold text-slate-900">Laporan Barang Hilang Terbaru</h2>
+                <p class="text-xs text-slate-500">Pengumuman kehilangan yang diunggah mahasiswa atau tamu pada kampus Anda.</p>
+            </div>
+            <a href="{{ route('admin.pengumuman-umum.create') }}" class="text-xs font-semibold text-blue-600 hover:text-blue-700">Kelola Semua &rarr;</a>
+        </div>
+
+        @if ($recentHilang->isEmpty())
+            <div class="mt-4 rounded-xl border border-dashed border-slate-200 p-8 text-center text-xs text-slate-500">
+                Belum ada laporan kehilangan aktif pada kampus ini.
+            </div>
+        @else
+            <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                @foreach ($recentHilang as $hl)
+                    <a href="{{ route('admin.pengumuman-umum.create', ['status' => 'Dicari']) }}"
+                       class="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-3 transition hover:border-blue-300 hover:shadow-md">
+                        <img src="{{ \App\Services\ImagePrivacyService::publicUrl($hl->foto_jelas) }}" alt="{{ $hl->nama_barang }}"
+                             class="h-14 w-14 shrink-0 rounded-xl object-cover bg-slate-100">
+                        <div class="min-w-0 flex-1 text-xs">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="rounded-full border px-2 py-0.5 text-[11px] font-semibold {{ $hl->id_pengguna ? 'border-blue-200 bg-blue-50 text-blue-700' : 'border-cyan-200 bg-cyan-50 text-cyan-800' }}">
+                                    {{ $hl->id_pengguna ? 'Mahasiswa' : 'Umum' }}
+                                </span>
+                                <span class="text-[11px] text-slate-500">{{ $hl->waktu_posting->format('d M') }}</span>
+                            </div>
+                            <p class="mt-1 truncate text-sm font-bold text-slate-900">{{ $hl->nama_barang }}</p>
+                            <p class="truncate text-slate-500">{{ $hl->pengguna?->nama_lengkap ?? $hl->nama_pelapor_umum }} &bull; {{ $hl->lokasi?->nama_gedung ?? '-' }}</p>
+                        </div>
+                    </a>
+                @endforeach
+            </div>
+        @endif
+    </section>
 </div>
 @endsection
 

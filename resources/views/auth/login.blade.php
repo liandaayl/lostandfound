@@ -37,14 +37,22 @@
             <label for="email" class="block text-sm font-medium text-slate-700">Email</label>
             <input id="email" type="email" name="email" value="{{ old('email') }}" required autofocus
                    placeholder="nama@kampus.ac.id"
+                   @if($errors->has('email')) style="border-color: #E11D48;" @endif
                    class="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20">
+            @error('email')
+                <p class="mt-1 text-xs font-medium text-rose-600">{{ $message }}</p>
+            @enderror
         </div>
 
         <div>
             <label for="password" class="block text-sm font-medium text-slate-700">Kata Sandi</label>
             <input id="password" type="password" name="password" required
                    placeholder="••••••••"
+                   @if($errors->has('password')) style="border-color: #E11D48;" @endif
                    class="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20">
+            @error('password')
+                <p class="mt-1 text-xs font-medium text-rose-600">{{ $message }}</p>
+            @enderror
         </div>
 
         <label class="flex items-center gap-2 text-sm text-slate-600">

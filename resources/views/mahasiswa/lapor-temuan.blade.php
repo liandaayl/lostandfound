@@ -62,6 +62,9 @@
                     <p x-show="!loadingLokasi && kampusId && lokasiList.length === 0" x-cloak class="mt-1 text-xs text-amber-700">
                         Kampus ini belum memiliki data gedung/lokasi. Hubungi Admin Kampus terkait.
                     </p>
+                    @error('id_lokasi')
+                        <p class="mt-1 text-xs font-medium text-rose-600">{{ $message }}</p>
+                    @enderror
                 </div>
             </div>
 
