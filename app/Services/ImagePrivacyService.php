@@ -92,7 +92,7 @@ class ImagePrivacyService
             return asset($clean);
         }
 
-        if (is_dir(public_path('storage/temuan_publik'))) {
+        if (is_file(public_path('storage/'.$clean))) {
             return asset('storage/'.$clean);
         }
 

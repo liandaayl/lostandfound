@@ -59,6 +59,12 @@
                             <option :value="lok.id_lokasi" x-text="lok.nama_gedung + ' — ' + lok.lantai_zona" :selected="lok.id_lokasi === lokasiId"></option>
                         </template>
                     </select>
+                    <p x-show="!loadingLokasi && kampusId && lokasiList.length === 0" x-cloak class="mt-1 text-xs text-amber-700">
+                        Kampus ini belum memiliki data gedung/lokasi. Hubungi Admin Kampus terkait.
+                    </p>
+                    @error('id_lokasi')
+                        <p class="mt-1 text-xs font-medium text-rose-600">{{ $message }}</p>
+                    @enderror
                 </div>
             </div>
 
@@ -89,6 +95,9 @@
                            value="{{ old('perkiraan_waktu_hilang', now()->format('Y-m-d\TH:i')) }}"
                            max="{{ now()->format('Y-m-d\TH:i') }}" required
                            class="mt-1.5 block w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20">
+                    @error('perkiraan_waktu_hilang')
+                        <p class="mt-1 text-xs font-medium text-rose-600">{{ $message }}</p>
+                    @enderror
                 </div>
 
                 <div>
@@ -108,9 +117,13 @@
 
             <div>
                 <label for="foto" class="block text-sm font-medium text-slate-700">Foto Jelas Barang / Referensi</label>
-                <input id="foto" type="file" name="foto" accept="image/jpeg,image/png,image/webp" required
-                       class="mt-1.5 block w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2 text-sm text-slate-700 file:mr-4 file:rounded-lg file:border-0 file:bg-blue-600 file:px-3.5 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-blue-700">
-                <p class="mt-1 text-xs text-slate-500">Foto ini ditampilkan jelas di Papan Pengumuman Hilang (maksimal 5 MB).</p>
+                    <input id="foto" type="file" name="foto" accept="image/jpeg,image/png,image/webp" required
+                           class="mt-1.5 block w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2 text-sm text-slate-700 file:mr-4 file:rounded-lg file:border-0 file:bg-blue-600 file:px-3.5 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-blue-700">
+                    @error('foto')
+                        <p class="mt-1 text-xs font-medium text-rose-600">{{ $message }}</p>
+                    @else
+                        <p class="mt-1 text-xs text-slate-500">Foto ini ditampilkan jelas di Papan Pengumuman Hilang (maksimal 5 MB).</p>
+                    @enderror
             </div>
 
             <div class="flex items-center justify-end gap-3 pt-2">

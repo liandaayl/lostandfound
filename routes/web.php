@@ -88,6 +88,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:AdminKampus'])
 
     Route::get('/pengumuman-umum', [AdminPengumumanUmumController::class, 'create'])->name('pengumuman-umum.create');
     Route::post('/pengumuman-umum', [AdminPengumumanUmumController::class, 'store'])->name('pengumuman-umum.store');
+    Route::patch('/pengumuman-umum/{id}/selesai', [AdminPengumumanUmumController::class, 'markFound'])->name('pengumuman-umum.selesai');
 
     Route::get('/retensi', [AdminRetensiController::class, 'index'])->name('retensi.index');
     Route::patch('/retensi', [AdminRetensiController::class, 'prosesRetensi'])->name('retensi.proses');

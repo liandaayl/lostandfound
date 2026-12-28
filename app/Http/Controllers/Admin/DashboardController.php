@@ -7,6 +7,7 @@ use App\Models\AuditLog;
 use App\Models\BarangTemuan;
 use App\Models\Klaim;
 use App\Models\Loker;
+use App\Models\PengumumanHilang;
 use App\Models\PoskoKeamanan;
 use App\Support\DomainKategori;
 use Carbon\Carbon;
@@ -39,6 +40,9 @@ class DashboardController extends Controller
                 ->count(),
             'selesai' => BarangTemuan::where('id_kampus', $idKampus)
                 ->where('status_barang', 'Selesai')
+                ->count(),
+            'hilang_aktif' => PengumumanHilang::where('id_kampus', $idKampus)
+                ->where('status_pengumuman', 'Dicari')
                 ->count(),
         ];
 
@@ -145,6 +149,13 @@ class DashboardController extends Controller
             ->limit(5)
             ->get();
 
+        $recentHilang = PengumumanHilang::with(['lokasi:id_lokasi,nama_gedung,lantai_zona', 'pengguna:id_pengguna,nama_lengkap,nim_nip'])
+            ->where('id_kampus', $idKampus)
+            ->where('status_pengumuman', 'Dicari')
+            ->orderByDesc('waktu_posting')
+            ->limit(5)
+            ->get();
+
         return view('admin.dashboard', [
             'kpi' => $kpi,
             'lokerList' => $lokerList,
@@ -157,6 +168,7 @@ class DashboardController extends Controller
             'statusChart' => $statusChart,
             'recentLogs' => $recentLogs,
             'pendingKlaim' => $pendingKlaim,
+            'recentHilang' => $recentHilang,
         ]);
     }
 }
