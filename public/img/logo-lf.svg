@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <defs>
+    <clipPath id="badgeClip">
+      <circle cx="100" cy="100" r="96"/>
+    </clipPath>
+    <filter id="glassShadow" x="-15%" y="-15%" width="140%" height="140%">
+      <feDropShadow dx="2" dy="4" stdDeviation="3.5" flood-color="#0F172A" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+
+  <!-- Main Blue Circle -->
+  <circle cx="100" cy="100" r="96" fill="#0B63F6"/>
+
+  <!-- Bold Slanted White L & F -->
+  <g clip-path="url(#badgeClip)" fill="#FFFFFF">
+    <!-- L -->
+    <polygon points="75,32 95,32 76,126 112,126 108,144 52,144"/>
+    <!-- F -->
+    <polygon points="103,72 162,72 158,90 119,90 115,108 148,108 144,125 111,125 103,166 83,166"/>
+  </g>
+
+  <!-- Subtle dark shadow behind magnifying glass on top of letters -->
+  <g filter="url(#glassShadow)">
+    <!-- Diagonal Handle -->
+    <path d="M137 127L168 158C173 163 173 171 168 176C163 181 155 181 150 176L119 145"
+          fill="#FFFFFF" stroke="#0F172A" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Neck connector -->
+    <line x1="127" y1="121" x2="136" y2="130" stroke="#0F172A" stroke-width="7" stroke-linecap="round"/>
+
+    <!-- Outer & Inner Glass Ring (transparent inside lens) -->
+    <path fill-rule="evenodd" clip-rule="evenodd"
+          d="M104 42C134.928 42 160 67.072 160 98C160 128.928 134.928 154 104 154C73.072 154 48 128.928 48 98C48 67.072 73.072 42 104 42ZM104 56C80.804 56 62 74.804 62 98C62 121.196 80.804 140 104 140C127.196 140 146 121.196 146 98C146 74.804 127.196 56 104 56Z"
+          fill="#F8FAFC"/>
+    <circle cx="104" cy="98" r="56" stroke="#0F172A" stroke-width="5"/>
+    <circle cx="104" cy="98" r="42" stroke="#0F172A" stroke-width="4.5"/>
+
+    <!-- Subtle curved glass reflection arcs -->
+    <path d="M74 74C82 65 95 61 107 62" stroke="#0F172A" stroke-width="3" stroke-linecap="round"/>
+    <path d="M126 126C119 132 109 135 99 134" stroke="#0F172A" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>
