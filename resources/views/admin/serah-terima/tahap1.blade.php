@@ -107,7 +107,7 @@
             <h2 class="font-display text-lg font-bold text-slate-900">Riwayat Serah Terima Tahap 1 Terbaru</h2>
         </div>
         <div class="overflow-x-auto">
-            <table class="w-full text-left text-sm">
+            <table class="tk-mobile-table w-full text-left text-sm">
                 <thead class="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500">
                     <tr>
                         <th class="px-6 py-3.5">ID Berita Acara</th>
@@ -121,20 +121,24 @@
                 <tbody class="divide-y divide-slate-100">
                     @forelse ($riwayatTahap1 as $st)
                         <tr>
-                            <td class="px-6 py-4 font-mono text-xs font-semibold text-slate-700">{{ $st->id_serah_terima }}</td>
-                            <td class="px-6 py-4">
-                                <p class="font-semibold text-slate-900">{{ $st->barangTemuan?->nama_barang }}</p>
-                                <p class="font-mono text-xs text-slate-500">{{ $st->id_barang }}</p>
+                            <td data-label="ID Berita Acara" class="px-6 py-4 font-mono text-xs font-semibold text-slate-700">{{ $st->id_serah_terima }}</td>
+                            <td data-label="Barang" class="px-6 py-4">
+                                <div class="min-w-0">
+                                    <p class="font-semibold text-slate-900">{{ $st->barangTemuan?->nama_barang }}</p>
+                                    <p class="font-mono text-xs text-slate-500">{{ $st->id_barang }}</p>
+                                </div>
                             </td>
-                            <td class="px-6 py-4 text-xs text-slate-600">
+                            <td data-label="Loker &amp; Posko" class="px-6 py-4 text-xs text-slate-600">
                                 {{ $st->barangTemuan?->loker?->kode_loker ?? '-' }} &bull; {{ $st->barangTemuan?->loker?->posko?->nama_posko ?? '-' }}
                             </td>
-                            <td class="px-6 py-4 text-xs text-slate-700">
-                                <p>{{ $st->admin?->nama_lengkap }}</p>
-                                <p class="text-slate-500">{{ $st->waktu_serah_terima->format('d M Y H:i') }}</p>
+                            <td data-label="Petugas" class="px-6 py-4 text-xs text-slate-700">
+                                <div class="min-w-0">
+                                    <p>{{ $st->admin?->nama_lengkap }}</p>
+                                    <p class="text-slate-500">{{ $st->waktu_serah_terima->format('d M Y H:i') }}</p>
+                                </div>
                             </td>
-                            <td class="px-6 py-4 text-xs text-slate-600">{{ $st->catatan_berita_acara }}</td>
-                            <td class="px-6 py-4 text-right">
+                            <td data-label="Catatan" class="px-6 py-4 text-xs text-slate-600">{{ $st->catatan_berita_acara }}</td>
+                            <td data-label="Bukti" class="tk-cell-actions px-6 py-4 text-right">
                                 <a href="{{ route('admin.media.serah-terima', $st->id_serah_terima) }}" target="_blank"
                                    class="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-blue-600 hover:bg-blue-50">
                                     Lihat Foto

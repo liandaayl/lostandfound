@@ -162,11 +162,15 @@ class PublicController extends Controller
                 'id_kampus',
                 'id_lokasi',
                 'id_loker',
+                'id_penemu',
             ])
             ->selectRaw('fn_sisa_hari_retensi(id_barang) AS sisa_hari_simpan')
             ->with(['kampus', 'lokasi', 'loker.posko'])
             ->where('id_barang', $id_barang)
             ->firstOrFail();
+
+        $isPenemuSendiri = auth()->check() && $barang->id_penemu === auth()->user()->id_pengguna;
+        $barang->makeHidden('id_penemu');
 
         $poskoNama = $barang->loker?->posko?->nama_posko
             ?? PoskoKeamanan::where('id_kampus', $barang->id_kampus)->value('nama_posko')
@@ -175,6 +179,7 @@ class PublicController extends Controller
         return view('public.detail-barang', [
             'barang' => $barang,
             'poskoNama' => $poskoNama,
+            'isPenemuSendiri' => $isPenemuSendiri,
         ]);
     }
 

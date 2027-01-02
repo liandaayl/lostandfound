@@ -11,7 +11,7 @@
     <!-- Top 3-Column Living Dashboard Grid -->
     <div class="grid gap-6 lg:grid-cols-12">
         <!-- Left Column: Metric Summary Rail -->
-        <section class="tk-glass rounded-2xl p-6 lg:col-span-4 flex flex-col justify-between">
+        <section class="tk-glass rounded-2xl p-4 sm:p-6 lg:col-span-4 flex flex-col justify-between">
             <div>
                 <h2 class="font-display text-2xl font-bold text-slate-900">Kondisi Posko</h2>
                 <p class="mt-1 text-xs text-slate-500">
@@ -19,77 +19,77 @@
                 </p>
 
                 <div class="mt-6 divide-y divide-slate-100">
-                    <div class="flex items-center justify-between py-3.5">
-                        <div>
+                    <div class="flex items-center justify-between gap-3 py-3.5">
+                        <div class="min-w-0">
                             <p class="text-xs font-medium text-slate-500">Barang di Posko</p>
                             <p class="mt-0.5 font-display text-2xl font-bold text-slate-900">
                                 {{ $kpi['barang_di_posko'] }} <span class="text-sm font-medium text-slate-500">unit</span>
                             </p>
                         </div>
-                        <span class="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700">
+                        <span class="inline-flex shrink-0 items-center gap-1.5 text-xs font-medium text-emerald-700">
                             <span class="h-2 w-2 rounded-full bg-emerald-600"></span>
                             Tersedia &amp; klaim
                         </span>
                     </div>
 
-                    <div class="flex items-center justify-between py-3.5">
-                        <div>
+                    <div class="flex items-center justify-between gap-3 py-3.5">
+                        <div class="min-w-0">
                             <p class="text-xs font-medium text-slate-500">Antrean Penitipan</p>
                             <p class="mt-0.5 font-display text-2xl font-bold text-slate-900">
                                 {{ $kpi['antrean_titip'] }} <span class="text-sm font-medium text-slate-500">barang</span>
                             </p>
                         </div>
-                        <a href="{{ route('admin.serah-terima.tahap1') }}" class="text-xs font-semibold text-blue-600 hover:underline">
+                        <a href="{{ route('admin.serah-terima.tahap1') }}" class="shrink-0 text-xs font-semibold text-blue-600 hover:underline">
                             Proses Tahap 1 &rarr;
                         </a>
                     </div>
 
-                    <div class="flex items-center justify-between py-3.5">
-                        <div>
+                    <div class="flex items-center justify-between gap-3 py-3.5">
+                        <div class="min-w-0">
                             <p class="text-xs font-medium text-slate-500">Klaim Menunggu</p>
                             <p class="mt-0.5 font-display text-2xl font-bold text-slate-900">
                                 {{ $kpi['klaim_menunggu'] }} <span class="text-sm font-medium text-slate-500">berkas</span>
                             </p>
                         </div>
-                        <a href="{{ route('admin.klaim.index', ['status' => 'Menunggu Verifikasi']) }}" class="text-xs font-semibold text-blue-600 hover:underline">
+                        <a href="{{ route('admin.klaim.index', ['status' => 'Menunggu Verifikasi']) }}" class="shrink-0 text-xs font-semibold text-blue-600 hover:underline">
                             Verifikasi &rarr;
                         </a>
                     </div>
 
-                    <div class="flex items-center justify-between py-3.5">
-                        <div>
+                    <div class="flex items-center justify-between gap-3 py-3.5">
+                        <div class="min-w-0">
                             <p class="text-xs font-medium text-slate-500">Laporan Hilang Aktif</p>
                             <p class="mt-0.5 font-display text-2xl font-bold text-slate-900">
                                 {{ $kpi['hilang_aktif'] }} <span class="text-sm font-medium text-slate-500">dicari</span>
                             </p>
                         </div>
-                        <a href="{{ route('admin.pengumuman-umum.create') }}" class="text-xs font-semibold text-blue-600 hover:underline">
+                        <a href="{{ route('admin.pengumuman-umum.create') }}" class="shrink-0 text-xs font-semibold text-blue-600 hover:underline">
                             Lihat &rarr;
                         </a>
                     </div>
 
-                    <div class="flex items-center justify-between py-3.5">
-                        <div>
+                    <div class="flex items-center justify-between gap-3 py-3.5">
+                        <div class="min-w-0">
                             <p class="text-xs font-medium text-slate-500">Mendekati Retensi</p>
                             <p class="mt-0.5 font-display text-2xl font-bold text-slate-900">
                                 {{ $kpi['mendekati_retensi'] }} <span class="text-sm font-medium text-slate-500">&le; 5 hari</span>
                             </p>
                         </div>
-                        <a href="{{ route('admin.retensi.index') }}" class="text-xs font-semibold text-slate-600 hover:text-blue-600">
+                        <a href="{{ route('admin.retensi.index') }}" class="shrink-0 text-xs font-semibold text-slate-600 hover:text-blue-600">
                             Cek retensi &rarr;
                         </a>
                     </div>
                 </div>
             </div>
 
-            <div class="mt-4 flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3 text-xs">
-                <span class="text-slate-600">Barang berhasil kembali</span>
-                <span class="font-display text-base font-bold text-emerald-700">{{ $kpi['selesai'] }} unit</span>
+            <div class="mt-4 flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-xs">
+                <span class="min-w-0 text-slate-600">Barang berhasil kembali</span>
+                <span class="shrink-0 font-display text-base font-bold text-emerald-700">{{ $kpi['selesai'] }} unit</span>
             </div>
         </section>
 
         <!-- Center Hero: Interactive Locker Cabinet Visual -->
-        <section class="tk-glass rounded-2xl p-6 lg:col-span-4 flex flex-col justify-between">
+        <section class="tk-glass rounded-2xl p-4 sm:p-6 lg:col-span-4 flex flex-col justify-between">
             <div class="flex items-start justify-between gap-3">
                 <div>
                     <p class="text-xs font-semibold uppercase tracking-wider text-blue-600">Lemari Posko Live</p>
@@ -216,7 +216,7 @@
 
     <!-- Bottom Wide Chart Panel: 14-Day Pill Timeline + Status Doughnut -->
     <div class="grid gap-6 lg:grid-cols-12">
-        <section class="tk-glass rounded-2xl p-6 lg:col-span-8">
+        <section class="tk-glass rounded-2xl p-4 sm:p-6 lg:col-span-8">
             <div class="flex flex-wrap items-start justify-between gap-4">
                 <div>
                     <p class="text-xs font-medium text-slate-500">Aktivitas Posko (14 Hari Terakhir)</p>
@@ -241,7 +241,7 @@
             </div>
         </section>
 
-        <section class="tk-glass rounded-2xl p-6 lg:col-span-4">
+        <section class="tk-glass rounded-2xl p-4 sm:p-6 lg:col-span-4">
             <div>
                 <h2 class="font-display text-lg font-bold text-slate-900">Komposisi Status Barang</h2>
                 <p class="text-xs text-slate-500">Distribusi status penanganan barang temuan.</p>
@@ -260,7 +260,7 @@
 
     <!-- Bottom Action Queues -->
     <div class="grid gap-6 lg:grid-cols-12">
-        <section class="tk-card flex flex-col rounded-2xl p-6 lg:col-span-6">
+        <section class="tk-card flex flex-col rounded-2xl p-4 sm:p-6 lg:col-span-6">
             <div class="flex items-center justify-between border-b border-slate-100 pb-4">
                 <div>
                     <h2 class="font-display text-lg font-bold text-slate-900">Klaim Menunggu Verifikasi</h2>
@@ -300,7 +300,7 @@
             @endif
         </section>
 
-        <section class="tk-card flex flex-col rounded-2xl p-6 lg:col-span-6">
+        <section class="tk-card flex flex-col rounded-2xl p-4 sm:p-6 lg:col-span-6">
             <div class="flex items-center justify-between border-b border-slate-100 pb-4">
                 <div>
                     <h2 class="font-display text-lg font-bold text-slate-900">Aktivitas Posko Terakhir</h2>
@@ -336,7 +336,7 @@
     </div>
 
     <!-- Laporan Barang Hilang Mahasiswa & Tamu di Kampus Ini -->
-    <section class="tk-card rounded-2xl p-6">
+    <section class="tk-card rounded-2xl p-4 sm:p-6">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
             <div>
                 <h2 class="font-display text-lg font-bold text-slate-900">Laporan Barang Hilang Terbaru</h2>

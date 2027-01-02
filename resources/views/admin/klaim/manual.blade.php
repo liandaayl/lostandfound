@@ -5,7 +5,7 @@
 
 @section('content')
 <div class="mx-auto max-w-3xl">
-    <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+    <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-8">
         <div class="mb-6">
             <span class="inline-flex rounded-full border border-cyan-200 bg-cyan-50 px-3 py-1 text-xs font-semibold text-cyan-800">
                 Layanan Tamu &amp; Masyarakat Umum
@@ -76,7 +76,7 @@
                               class="mt-1.5 block w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20">{{ old('jawaban_pengklaim') }}</textarea>
                 </div>
 
-                <div class="flex justify-end gap-3 pt-2">
+                <div class="flex flex-wrap justify-end gap-3 pt-2">
                     <a href="{{ route('admin.klaim.index') }}" class="rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700">
                         Kembali
                     </a>

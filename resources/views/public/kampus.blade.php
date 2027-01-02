@@ -7,7 +7,7 @@
 
 @section('content')
 <!-- Header Kampus -->
-<section class="tk-glass rounded-2xl p-6 sm:p-8">
+<section class="tk-glass rounded-2xl p-4 sm:p-8">
     <div>
         <div class="flex flex-col justify-between gap-4 md:flex-row md:items-center">
             <div>
@@ -32,7 +32,7 @@
                         </svg>
                     </button>
                     <div x-show="open" x-cloak @click.away="open = false"
-                         class="absolute right-0 z-30 mt-2 w-72 rounded-2xl border border-slate-200 bg-white p-2 shadow-lg">
+                         class="tk-dropdown-kampus absolute z-30 mt-2 w-72 rounded-2xl border border-slate-200 bg-white p-2 shadow-lg">
                         @foreach ($allKampus as $other)
                             <a href="{{ route('kampus.show', $other->id_kampus) }}"
                                class="flex items-center justify-between rounded-xl px-3 py-2 text-sm {{ $other->id_kampus === $kampus->id_kampus ? 'bg-blue-50 font-semibold text-blue-700' : 'text-slate-700 hover:bg-slate-50' }}">
@@ -87,17 +87,17 @@
         </form>
 
         <!-- Two Separate Tabs -->
-        <div class="mt-6 flex gap-2 border-t border-slate-100 pt-4">
+        <div class="tk-filter-pills mt-6 flex flex-wrap gap-2 border-t border-slate-100 pt-4">
             <a href="{{ route('kampus.show', ['id_kampus' => $kampus->id_kampus, 'tab' => 'temuan', 'q' => $q, 'kategori' => $kategori]) }}"
                class="inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition {{ $tab === 'temuan' ? 'bg-blue-600 text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200' }}">
-                <span>Barang Temuan di Posko</span>
+                <span>Barang Posko</span>
                 <span class="rounded-full px-2 py-0.5 text-xs {{ $tab === 'temuan' ? 'bg-white/20 text-white' : 'bg-white text-slate-700' }}">
                     {{ $temuanTotal }}
                 </span>
             </a>
             <a href="{{ route('kampus.show', ['id_kampus' => $kampus->id_kampus, 'tab' => 'hilang', 'q' => $q, 'kategori' => $kategori]) }}"
                class="inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition {{ $tab === 'hilang' ? 'bg-blue-600 text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200' }}">
-                <span>Papan Pengumuman Hilang</span>
+                <span>Papan Hilang</span>
                 <span class="rounded-full px-2 py-0.5 text-xs {{ $tab === 'hilang' ? 'bg-white/20 text-white' : 'bg-white text-slate-700' }}">
                     {{ $pengumumanList->total() }}
                 </span>
@@ -130,10 +130,10 @@
             <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 @foreach ($temuanList as $item)
                     <article class="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:shadow-md">
-                        <div class="relative aspect-4/3 bg-slate-100">
+                        <div class="relative aspect-4/3 overflow-hidden bg-slate-100">
                             <img src="{{ ImagePrivacyService::publicUrl($item->foto_publik) }}"
                                  alt="Foto disamarkan {{ $item->nama_barang }}"
-                                 class="h-full w-full object-cover">
+                                 class="h-full w-full object-cover tk-blur-privacy">
                             <span class="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-slate-900/80 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-xs">
                                 <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />

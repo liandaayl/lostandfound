@@ -1,59 +1,62 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# LostFound Campus
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi web dan REST API terintegrasi multi-kampus untuk pelaporan barang temuan, papan pengumuman barang hilang, verifikasi kepemilikan rahasia, serta pengelolaan posko dan loker keamanan kampus.
 
-## About Laravel
+## Fitur Utama
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Portal Publik**: Pencarian barang temuan di posko, papan pengumuman barang hilang, statistik kategori, dan detail barang dengan foto tersamarkan.
+- **Pelapor / Mahasiswa**: Daftar & masuk akun berbasis domain kampus, lapor barang temuan (foto asli privat untuk admin, foto publik otomatis diblur kuat di server), pasang pengumuman kehilangan, pengajuan klaim rahasia (termasuk lintas kampus), dan pantau aktivitas saya.
+- **Admin Kampus (Posko)**: Dashboard kondisi posko & loker, Serah Terima Tahap 1 & Tahap 2, verifikasi klaim rahasia beserta foto asli privat, input klaim non-mahasiswa (KTP/SIM), pengelolaan laporan barang hilang mahasiswa & tamu, penanganan retensi dokumen sensitif, audit log, serta master data gedung/lokasi, posko, dan loker.
+- **Super Admin**: Statistik aktivitas jaringan, manajemen kampus mitra beserta integrasi **API Wilayah Indonesia** (`emsifa.com`), dan manajemen akun admin kampus.
+- **REST API**: Endpoint publik, Bearer token auth (`api_tokens`), mahasiswa, admin posko, superadmin, dan integrasi API Wilayah Indonesia (koleksi Postman tersedia di `postman/LostFound_Campus.postman_collection.json`).
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Kebutuhan Sistem
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- **PHP >= 8.3** dengan ekstensi `gd`, `mbstring`, `openssl`, `pdo_mysql`, `curl`, `fileinfo`
+- **Composer**
+- **MySQL 8.0+** (atau MariaDB yang kompatibel)
+- **Node.js & npm** (untuk build aset Tailwind/Vite)
 
-## Learning Laravel
+## Cara Menjalankan Setelah Clone dari GitHub
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+1. **Clone repository & masuk ke folder proyek**
+   ```bash
+   git clone <url-repo-anda> lostandfound
+   cd lostandfound
+   ```
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+2. **Install dependensi PHP dan JavaScript**
+   ```bash
+   composer install
+   npm install
+   npm run build
+   ```
 
-## Laravel Sponsors
+3. **Siapkan file `.env`**
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+   Sesuaikan koneksi MySQL di `.env` (`DB_DATABASE=db_temukampus`, `DB_USERNAME=root`, `DB_PASSWORD=`).
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+4. **Siapkan Database (`db_temukampus`)**
+   - Buat database MySQL bernama `db_temukampus`.
+   - Import file `db_temukampus.sql` ke database tersebut (via phpMyAdmin, Laragon Database, atau MySQL CLI).
+   - Jalankan migrasi tambahan (seperti tabel `api_tokens`):
+     ```bash
+     php artisan migrate
+     ```
 
-### Premium Partners
+5. **Buat symlink penyimpanan publik & bersihkan cache**
+   ```bash
+   php artisan storage:link
+   php artisan view:clear
+   ```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+6. **Jalankan aplikasi**
+   ```bash
+   php artisan serve
+   ```
+   Atau gunakan Virtual Host Laragon (misalnya `http://lostandfound.test`).
 
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+> **Catatan PHP pada Windows/Laragon:** Jika terminal memakai PHP `< 8.3`, arahkan `$env:PATH` sementara ke folder PHP 8.3 Laragon sebelum menjalankan perintah `composer` atau `php artisan`.

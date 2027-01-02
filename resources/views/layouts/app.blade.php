@@ -53,6 +53,7 @@
             padding: 0;
             gap: 0;
             align-items: stretch;
+            overflow-x: clip;
         }
         .tk-sidebar {
             border-radius: 0;
@@ -76,11 +77,139 @@
             }
         }
         .tk-main-wrap {
-            padding: 1rem;
+            width: 100%;
+            min-width: 0;
+            padding: 0.75rem;
+        }
+        @media (min-width: 640px) {
+            .tk-main-wrap {
+                padding: 1rem;
+            }
         }
         @media (min-width: 1024px) {
             .tk-main-wrap {
                 padding: 0;
+                min-height: calc(100vh - 2rem);
+            }
+        }
+        :where(.grid) {
+            grid-template-columns: minmax(0, 1fr);
+        }
+        :where(.grid > *) {
+            min-width: 0;
+        }
+        canvas {
+            max-width: 100% !important;
+        }
+        @media (max-width: 639px) {
+            .tk-filter-bar {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0.75rem;
+            }
+            .tk-filter-pills {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 0.5rem;
+                width: 100%;
+            }
+            .tk-filter-pills > a {
+                justify-content: center;
+                text-align: center;
+                width: 100%;
+                padding-left: 0.5rem;
+                padding-right: 0.5rem;
+            }
+            .tk-filter-pills > a.tk-pill-span-2 {
+                grid-column: span 2 / span 2;
+            }
+            .tk-toolbar-cta {
+                width: 100%;
+                justify-content: center;
+                text-align: center;
+            }
+            .tk-card-head-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .tk-card-head-row > button,
+            .tk-card-head-row > a {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+        .tk-blur-privacy {
+            filter: blur(7px);
+            transform: scale(1.1);
+        }
+        .tk-dropdown-kampus {
+            right: 0;
+            max-width: calc(100vw - 2.5rem);
+        }
+        @media (max-width: 639px) {
+            .tk-dropdown-kampus {
+                left: 0;
+                right: auto;
+            }
+        }
+        .tk-responsive-row {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        @media (min-width: 640px) {
+            .tk-responsive-row {
+                flex-direction: row;
+            }
+        }
+        .tk-break-anywhere {
+            overflow-wrap: anywhere;
+        }
+        .tk-pub-head-left {
+            order: 1;
+        }
+        .tk-pub-head-auth {
+            order: 2;
+        }
+        .tk-pub-search {
+            order: 3;
+            width: 100%;
+        }
+        .tk-pub-search-input {
+            flex: 1 1 0%;
+            min-width: 0;
+            width: 0;
+        }
+        .tk-pub-search-select {
+            max-width: 7.25rem;
+            min-width: 0;
+        }
+        @media (min-width: 768px) {
+            .tk-pub-head-left {
+                order: 1;
+            }
+            .tk-pub-search {
+                order: 2;
+                width: auto;
+            }
+            .tk-pub-search-input {
+                width: 155px;
+                flex: 0 1 auto;
+            }
+            .tk-pub-search-select {
+                max-width: 10rem;
+            }
+            .tk-pub-head-auth {
+                order: 3;
+                margin-left: auto;
+            }
+        }
+        @media (min-width: 1024px) {
+            .tk-pub-search-input {
+                width: 210px;
+            }
+            .tk-pub-search-select {
+                max-width: 12rem;
             }
         }
         @keyframes tkPulse {
@@ -221,65 +350,68 @@
         <!-- Right Main Workspace -->
         <div class="tk-main-wrap flex min-w-0 flex-1 flex-col gap-5">
             <!-- Floating Top Bar -->
-            <header class="tk-glass tk-topbar sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-3 sm:px-5">
-                <div class="flex items-center gap-3">
-                    <button @click="sidebarOpen = true" type="button"
-                            class="rounded-xl border border-slate-200 bg-white p-2 text-slate-600 hover:bg-slate-100 lg:hidden">
+            <header class="tk-glass tk-topbar sticky top-0 z-20 flex flex-wrap items-center justify-between gap-2.5 rounded-2xl px-3.5 py-3 sm:px-5">
+                <div class="tk-pub-head-left flex min-w-0 items-center gap-2.5 lg:hidden">
+                    <button @click="sidebarOpen = true" type="button" aria-label="Buka Menu"
+                            class="rounded-xl border border-slate-200 bg-white p-2 text-slate-600 hover:bg-slate-100">
                         <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
                         </svg>
                     </button>
-
-                    @if (isset($navKampusList) && $navKampusList->isNotEmpty())
-                        <form x-data="{ targetKampus: '{{ request()->route('id_kampus') ?? $navKampusList->first()->id_kampus }}', keyword: '{{ request()->query('q', '') }}' }"
-                              @submit.prevent="window.location.href = '{{ url('/kampus') }}/' + encodeURIComponent(targetKampus) + (keyword.trim() ? '?q=' + encodeURIComponent(keyword.trim()) : '')"
-                              class="hidden sm:flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 shadow-sm">
-                            <svg class="h-4 w-4 shrink-0 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
-                            </svg>
-                            <input type="text" x-model="keyword" placeholder="Cari barang hilang atau temuan..."
-                                   style="width: 210px;"
-                                   class="bg-transparent text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none">
-                            <select x-model="targetKampus"
-                                    class="rounded-lg border border-slate-200 bg-slate-50 px-2 py-1 text-xs font-medium text-slate-700 focus:outline-none">
-                                @foreach ($navKampusList as $nk)
-                                    <option value="{{ $nk->id_kampus }}">{{ \Illuminate\Support\Str::limit($nk->nama_kampus, 22) }}</option>
-                                @endforeach
-                            </select>
-                            <button type="submit"
-                                    class="rounded-lg bg-blue-600 px-3 py-1 text-xs font-semibold text-white hover:bg-blue-700">
-                                Cari
-                            </button>
-                        </form>
-                    @endif
+                    <a href="{{ route('home') }}" class="flex min-w-0 items-center gap-2">
+                        <img src="{{ asset('img/logo.jpg') }}"
+                             onerror="this.onerror=null;this.src='{{ asset('img/logo-lf.svg') }}';"
+                             alt="Logo LostFound Campus"
+                             class="h-8 w-8 shrink-0 rounded-full object-cover shadow-sm"
+                             style="border: 1px solid #E2E8F0;">
+                        <span class="font-display text-sm font-bold text-slate-900 truncate">LostFound</span>
+                    </a>
                 </div>
 
-                <div class="flex items-center gap-2.5">
-                    @auth
-                        <span class="hidden md:flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
+                @if (isset($navKampusList) && $navKampusList->isNotEmpty())
+                    <form x-data="{ targetKampus: '{{ request()->route('id_kampus') ?? $navKampusList->first()->id_kampus }}', keyword: '{{ request()->query('q', '') }}' }"
+                          @submit.prevent="window.location.href = '{{ url('/kampus') }}/' + encodeURIComponent(targetKampus) + (keyword.trim() ? '?q=' + encodeURIComponent(keyword.trim()) : '')"
+                          class="tk-pub-search flex items-center gap-1.5 sm:gap-2 rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 shadow-sm">
+                        <svg class="h-4 w-4 shrink-0 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+                        </svg>
+                        <input type="text" x-model="keyword" placeholder="Cari barang hilang / temuan..."
+                               class="tk-pub-search-input bg-transparent text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none">
+                        <select x-model="targetKampus"
+                                class="tk-pub-search-select rounded-lg border border-slate-200 bg-slate-50 px-2 py-1 text-xs font-medium text-slate-700 focus:outline-none">
+                            @foreach ($navKampusList as $nk)
+                                <option value="{{ $nk->id_kampus }}">{{ \Illuminate\Support\Str::limit($nk->nama_kampus, 22) }}</option>
+                            @endforeach
+                        </select>
+                        <button type="submit"
+                                class="shrink-0 rounded-lg bg-blue-600 px-3 py-1 text-xs font-semibold text-white hover:bg-blue-700">
+                            Cari
+                        </button>
+                    </form>
+                @endif
+
+                @auth
+                    <div class="hidden md:flex items-center gap-2 shrink-0 tk-pub-head-auth">
+                        <span class="flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
                             <span class="tk-live-dot h-2 w-2 rounded-full bg-emerald-600"></span>
                             {{ auth()->user()->nama_lengkap }}
                         </span>
-                        <form action="{{ route('logout') }}" method="POST" class="lg:hidden">
-                            @csrf
-                            <button type="submit" class="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700">
-                                Keluar
-                            </button>
-                        </form>
-                    @else
+                    </div>
+                @else
+                    <div class="tk-pub-head-auth flex items-center gap-2 shrink-0">
                         <a href="{{ route('login') }}"
-                           class="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50">
+                           class="rounded-xl border border-slate-200 bg-white px-3 py-1.5 sm:px-3.5 sm:py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 whitespace-nowrap">
                             Masuk
                         </a>
                         <a href="{{ route('register') }}"
-                           class="rounded-xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-blue-700">
-                            Daftar Mahasiswa
+                           class="rounded-xl bg-blue-600 px-3 py-1.5 sm:px-4 sm:py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-blue-700 whitespace-nowrap">
+                            Daftar
                         </a>
-                    @endauth
-                </div>
+                    </div>
+                @endauth
             </header>
 
-            <main class="flex-1">
+            <main class="flex-1 flex flex-col min-w-0 w-full">
                 @if (session('success') || session('error') || session('info') || $errors->any())
                     <div class="mb-5">
                         @include('partials.toast')
@@ -289,9 +421,39 @@
                 @yield('content')
             </main>
 
-            <footer class="mt-4 rounded-2xl border border-slate-200 bg-white px-5 py-4 text-xs text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-2">
-                <p><span class="font-semibold text-slate-700">LostFound Campus</span> &middot; Layanan Barang Hilang &amp; Temuan Antar-Kampus</p>
-                <p>Posko Keamanan Kampus</p>
+            <footer class="mt-4 rounded-2xl border border-slate-200 bg-white px-5 py-4 text-xs text-slate-600 shadow-sm">
+                <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+                    <div class="flex items-center gap-3">
+                        <img src="{{ asset('img/logo.jpg') }}"
+                             onerror="this.onerror=null;this.src='{{ asset('img/logo-lf.svg') }}';"
+                             alt="Logo LostFound Campus"
+                             class="h-9 w-9 shrink-0 rounded-full object-cover shadow-sm"
+                             style="border: 1px solid #E2E8F0;">
+                        <div>
+                            <p class="font-display text-sm font-bold text-slate-900">LostFound Campus</p>
+                            <p class="mt-0.5 text-xs text-slate-500">
+                                &copy; {{ date('Y') }} Dikembangkan oleh <span class="font-semibold text-slate-700">{{ config('app.developer_name') }}</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <a href="mailto:{{ config('app.developer_email') }}"
+                           class="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700">
+                            <svg class="h-4 w-4 shrink-0 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                            </svg>
+                            <span class="tk-break-anywhere">{{ config('app.developer_email') }}</span>
+                        </a>
+                        <a href="tel:{{ preg_replace('/[^0-9+]/', '', config('app.developer_phone')) }}"
+                           class="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700">
+                            <svg class="h-4 w-4 shrink-0 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                            </svg>
+                            <span>{{ config('app.developer_phone') }}</span>
+                        </a>
+                    </div>
+                </div>
             </footer>
         </div>
     </div>

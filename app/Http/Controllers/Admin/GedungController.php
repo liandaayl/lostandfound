@@ -19,8 +19,7 @@ class GedungController extends Controller
             ->withCount(['barangTemuan', 'pengumumanHilang'])
             ->orderBy('nama_gedung')
             ->orderBy('lantai_zona')
-            ->paginate(7)
-            ->withQueryString();
+            ->get();
 
         return view('admin.master.gedung', [
             'gedungList' => $gedungList,

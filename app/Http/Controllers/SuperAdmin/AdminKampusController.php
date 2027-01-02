@@ -21,8 +21,7 @@ class AdminKampusController extends Controller
             ->where('role', 'AdminKampus')
             ->orderBy('id_kampus')
             ->orderBy('nama_lengkap')
-            ->paginate(7)
-            ->withQueryString();
+            ->get();
 
         $kampusList = Kampus::orderBy('nama_kampus')->get();
 

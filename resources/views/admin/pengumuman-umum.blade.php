@@ -7,8 +7,9 @@
 @section('header', 'Laporan Barang Hilang Kampus')
 
 @section('content')
-<div class="space-y-6"
+<div class="flex-1 flex flex-col gap-6"
      x-data="{
+         ...tkTablePager({{ $daftarPengumuman->count() }}),
          createModal: {{ $errors->any() ? 'true' : 'false' }},
          detailModal: false,
          activeItem: null,
@@ -19,24 +20,24 @@
      }">
 
     <!-- Filter Bar -->
-    <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-        <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+    <div class="tk-filter-bar flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+        <div class="tk-filter-pills flex flex-wrap items-center gap-2 text-xs font-semibold">
             <a href="{{ route('admin.pengumuman-umum.create') }}"
-               class="rounded-xl px-3.5 py-2 {{ $statusFilter === '' ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' }}">
+               class="inline-flex items-center rounded-xl px-3.5 py-2 {{ $statusFilter === '' ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' }}">
                 Semua ({{ $counts['total'] }})
             </a>
             <a href="{{ route('admin.pengumuman-umum.create', ['status' => 'Dicari']) }}"
-               class="rounded-xl px-3.5 py-2 {{ $statusFilter === 'Dicari' ? 'bg-amber-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' }}">
+               class="inline-flex items-center rounded-xl px-3.5 py-2 {{ $statusFilter === 'Dicari' ? 'bg-amber-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' }}">
                 Dicari ({{ $counts['dicari'] }})
             </a>
             <a href="{{ route('admin.pengumuman-umum.create', ['status' => 'Sudah Ditemukan']) }}"
-               class="rounded-xl px-3.5 py-2 {{ $statusFilter === 'Sudah Ditemukan' ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' }}">
+               class="tk-pill-span-2 inline-flex items-center rounded-xl px-3.5 py-2 {{ $statusFilter === 'Sudah Ditemukan' ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' }}">
                 Sudah Ditemukan
             </a>
         </div>
 
         <button type="button" @click="createModal = true"
-                class="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-blue-700">
+                class="tk-toolbar-cta inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-blue-700">
             <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
             </svg>
@@ -45,10 +46,11 @@
     </div>
 
     <!-- Tabel Daftar Laporan Kehilangan Mahasiswa & Tamu -->
-    <div class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-6 py-4">
+    <div x-init="initPager($el)" class="flex-1 flex flex-col justify-between rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+        <div>
+        <div data-tk-card-header class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-6 py-4">
             <div>
-                <h2 class="font-display text-lg font-bold text-slate-900">Daftar Barang Hilang Tercatat ({{ $daftarPengumuman->total() }})</h2>
+                <h2 class="font-display text-lg font-bold text-slate-900">Daftar Barang Hilang Tercatat ({{ $daftarPengumuman->count() }})</h2>
                 <p class="mt-0.5 text-xs text-slate-500">
                     Mencakup laporan kehilangan dari <strong>Mahasiswa ({{ $counts['mahasiswa'] }})</strong> maupun bantuan <strong>Tamu / Umum ({{ $counts['umum'] }})</strong> di kampus Anda.
                 </p>
@@ -56,7 +58,7 @@
         </div>
 
         <div class="overflow-x-auto">
-            <table class="w-full text-left text-sm">
+            <table class="tk-mobile-table w-full text-left text-sm">
                 <thead class="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500">
                     <tr>
                         <th class="px-5 py-3.5">Barang</th>
@@ -87,8 +89,8 @@
                                 'status' => $item->status_pengumuman,
                             ];
                         @endphp
-                        <tr>
-                            <td class="px-5 py-4">
+                        <tr data-tk-row x-show="isRowVisible({{ $loop->index }})">
+                            <td class="tk-cell-main px-5 py-4">
                                 <div class="flex items-center gap-3">
                                     <img src="{{ $fotoUrl }}" alt="{{ $item->nama_barang }}"
                                          class="h-14 w-14 shrink-0 rounded-xl object-cover bg-slate-100">
@@ -98,29 +100,33 @@
                                     </div>
                                 </div>
                             </td>
-                            <td class="px-5 py-4 text-xs">
-                                <span class="rounded-full bg-slate-100 px-2.5 py-0.5 font-medium text-slate-700">{{ $item->kategori_barang }}</span>
-                                <p class="mt-1 font-medium text-slate-800">{{ $item->lokasi?->nama_gedung ?? '-' }}</p>
-                                <p class="text-[11px] text-slate-500">{{ $item->lokasi?->lantai_zona ?? '-' }}</p>
-                            </td>
-                            <td class="px-5 py-4 text-xs">
-                                <div class="flex flex-wrap items-center gap-1.5">
-                                    <span class="inline-flex rounded-full border px-2 py-0.5 text-[11px] font-semibold {{ $isMahasiswa ? 'border-blue-200 bg-blue-50 text-blue-700' : 'border-cyan-200 bg-cyan-50 text-cyan-800' }}">
-                                        {{ $isMahasiswa ? 'Mahasiswa' : 'Umum' }}
-                                    </span>
-                                    <span class="font-semibold text-slate-900">{{ $namaPelapor }}</span>
+                            <td data-label="Kategori &amp; Lokasi" class="px-5 py-4 text-xs">
+                                <div class="min-w-0">
+                                    <span class="rounded-full bg-slate-100 px-2.5 py-0.5 font-medium text-slate-700">{{ $item->kategori_barang }}</span>
+                                    <p class="mt-1 font-medium text-slate-800">{{ $item->lokasi?->nama_gedung ?? '-' }}</p>
+                                    <p class="text-[11px] text-slate-500">{{ $item->lokasi?->lantai_zona ?? '-' }}</p>
                                 </div>
-                                @if ($item->pengguna?->nim_nip)
-                                    <p class="mt-0.5 font-mono text-[11px] text-slate-500">NIM: {{ $item->pengguna->nim_nip }}</p>
-                                @endif
-                                <p class="mt-0.5 font-semibold text-blue-700">{{ $item->kontak_pelapor }}</p>
                             </td>
-                            <td class="px-5 py-4">
+                            <td data-label="Pelapor &amp; Kontak" class="px-5 py-4 text-xs">
+                                <div class="min-w-0">
+                                    <div class="flex flex-wrap items-center justify-end sm:justify-start gap-1.5">
+                                        <span class="inline-flex rounded-full border px-2 py-0.5 text-[11px] font-semibold {{ $isMahasiswa ? 'border-blue-200 bg-blue-50 text-blue-700' : 'border-cyan-200 bg-cyan-50 text-cyan-800' }}">
+                                            {{ $isMahasiswa ? 'Mahasiswa' : 'Umum' }}
+                                        </span>
+                                        <span class="font-semibold text-slate-900">{{ $namaPelapor }}</span>
+                                    </div>
+                                    @if ($item->pengguna?->nim_nip)
+                                        <p class="mt-0.5 font-mono text-[11px] text-slate-500">NIM: {{ $item->pengguna->nim_nip }}</p>
+                                    @endif
+                                    <p class="mt-0.5 font-semibold text-blue-700">{{ $item->kontak_pelapor }}</p>
+                                </div>
+                            </td>
+                            <td data-label="Status" class="px-5 py-4">
                                 <span class="inline-flex rounded-full border px-2.5 py-0.5 text-xs font-semibold {{ $item->status_pengumuman === 'Dicari' ? 'border-amber-200 bg-amber-50 text-amber-800' : 'border-emerald-200 bg-emerald-50 text-emerald-700' }}">
                                     {{ $item->status_pengumuman }}
                                 </span>
                             </td>
-                            <td class="px-5 py-4 text-right whitespace-nowrap">
+                            <td data-label="Aksi" class="tk-cell-actions px-5 py-4 text-right whitespace-nowrap">
                                 <div class="inline-flex items-center gap-1.5">
                                     <button type="button"
                                             @click='openDetail(@json($payload))'
@@ -158,8 +164,9 @@
                 </tbody>
             </table>
         </div>
+        </div>
 
-        @include('partials.table-pager', ['paginator' => $daftarPengumuman])
+        @include('partials.table-pager')
     </div>
 
     <!-- Modal Detail Laporan Barang Hilang -->

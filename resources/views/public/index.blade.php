@@ -8,8 +8,8 @@
 @section('content')
 <div class="space-y-6">
     <!-- Hero Section -->
-    <section class="tk-glass rounded-2xl p-6 sm:p-8 lg:p-8">
-        <div class="grid items-center gap-10 lg:grid-cols-12">
+    <section class="tk-glass rounded-2xl p-5 sm:p-8">
+        <div class="grid items-center gap-8 sm:gap-10 lg:grid-cols-12">
             <div class="lg:col-span-6">
                 <h1 class="font-display text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl" style="line-height: 1.15;">
                     Kehilangan Barang di Kampus?<br>
@@ -41,58 +41,17 @@
         </div>
     </section>
 
-    <!-- Ringkasan Live -->
-    <section class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div class="tk-card rounded-2xl p-5">
-            <div class="flex items-center justify-between gap-2">
-                <p class="text-xs font-medium text-slate-500">Barang di Posko</p>
-                <span class="h-2.5 w-2.5 rounded-full bg-emerald-600"></span>
-            </div>
-            <p class="mt-2 font-display text-3xl font-bold text-slate-900">{{ $stats['total_tersedia'] }}</p>
-            <p class="mt-1 text-xs text-slate-500">Siap dicocokkan &amp; diklaim</p>
-        </div>
-
-        <div class="tk-card rounded-2xl p-5">
-            <div class="flex items-center justify-between gap-2">
-                <p class="text-xs font-medium text-slate-500">Papan Pengumuman Hilang</p>
-                <span class="h-2.5 w-2.5 rounded-full bg-amber-600"></span>
-            </div>
-            <p class="mt-2 font-display text-3xl font-bold text-slate-900">{{ $stats['total_pengumuman'] }}</p>
-            <p class="mt-1 text-xs text-slate-500">Sedang dicari pemilik</p>
-        </div>
-
-        <div class="tk-card rounded-2xl p-5">
-            <div class="flex items-center justify-between gap-2">
-                <p class="text-xs font-medium text-slate-500">Berhasil Dikembalikan</p>
-                <span class="h-2.5 w-2.5 rounded-full bg-blue-600"></span>
-            </div>
-            <p class="mt-2 font-display text-3xl font-bold text-slate-900">{{ $stats['total_selesai'] }}</p>
-            <p class="mt-1 text-xs text-slate-500">{{ $stats['total_lintas_kampus'] }} klaim lintas kampus</p>
-        </div>
-
-        <div class="tk-card rounded-2xl p-5 flex flex-col justify-between">
-            <div>
-                <p class="text-xs font-medium text-slate-500">Kehilangan Sesuatu?</p>
-                <p class="mt-1 text-sm font-bold text-slate-900">Pasang pengumuman aktif</p>
-            </div>
-            <a href="{{ route('pengumuman.create') }}"
-               class="mt-3 inline-flex items-center justify-center rounded-xl bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-blue-700">
-                + Lapor Barang Hilang
-            </a>
-        </div>
-    </section>
-
     <!-- Row 1: Barang di Posko & Papan Pengumuman Barang Hilang -->
     <section id="papan-publik" class="grid gap-6 lg:grid-cols-12">
         <!-- Barang yang Ada di Posko -->
-        <div class="tk-glass rounded-2xl p-6 lg:col-span-6 flex flex-col justify-between">
+        <div class="tk-glass rounded-2xl p-4 sm:p-6 lg:col-span-6 flex flex-col justify-between">
             <div>
-                <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                <div class="flex flex-wrap items-start justify-between gap-2 border-b border-slate-100 pb-4">
                     <div>
                         <h2 class="font-display text-lg font-bold text-slate-900">Barang di Posko</h2>
                         <p class="text-xs text-slate-500">Barang temuan tersimpan di posko dan siap diklaim.</p>
                     </div>
-                    <span class="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700">
+                    <span class="shrink-0 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700">
                         {{ $stats['total_tersedia'] }} tersedia
                     </span>
                 </div>
@@ -109,7 +68,7 @@
                                 <div class="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-slate-100">
                                     <img src="{{ ImagePrivacyService::publicUrl($item->foto_publik) }}"
                                          alt="Foto disamarkan {{ $item->nama_barang }}"
-                                         class="h-full w-full object-cover">
+                                         class="h-full w-full object-cover tk-blur-privacy">
                                 </div>
                                 <div class="min-w-0 flex-1">
                                     <div class="flex items-center justify-between gap-2">
@@ -130,9 +89,9 @@
         </div>
 
         <!-- Papan Pengumuman Barang Hilang -->
-        <div class="tk-glass rounded-2xl p-6 lg:col-span-6 flex flex-col justify-between">
+        <div class="tk-glass rounded-2xl p-4 sm:p-6 lg:col-span-6 flex flex-col justify-between">
             <div>
-                <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                <div class="flex flex-wrap items-start justify-between gap-2 border-b border-slate-100 pb-4">
                     <div>
                         <h2 class="font-display text-lg font-bold text-slate-900">Papan Pengumuman Barang Hilang</h2>
                         <p class="text-xs text-slate-500">Bantu laporkan jika Anda melihat barang berikut.</p>
@@ -175,7 +134,7 @@
 
     <!-- Row 2: Visualisasi Kategori (Chart.js) & Cara Kerja -->
     <section class="grid gap-6 lg:grid-cols-12">
-        <div class="tk-glass rounded-2xl p-6 lg:col-span-7">
+        <div class="tk-glass rounded-2xl p-4 sm:p-6 lg:col-span-7">
             <div>
                 <h2 class="font-display text-lg font-bold text-slate-900">Sebaran Kategori Barang Temuan</h2>
                 <p class="text-xs text-slate-500">Statistik jenis barang yang ditangani seluruh posko kampus.</p>
@@ -185,7 +144,7 @@
             </div>
         </div>
 
-        <div class="tk-card rounded-2xl p-6 lg:col-span-5 flex flex-col justify-between">
+        <div class="tk-card rounded-2xl p-4 sm:p-6 lg:col-span-5 flex flex-col justify-between">
             <div>
                 <h2 class="font-display text-lg font-bold text-slate-900">Cara Kerja LostFound Campus</h2>
                 <p class="text-xs text-slate-500">Alur ringkas dari penemuan hingga pengembalian barang.</p>

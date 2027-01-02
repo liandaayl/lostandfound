@@ -5,6 +5,7 @@
 
 @section('content')
 <div x-data="{
+    ...tkTablePager({{ $adminList->count() }}),
     createModal: {{ $errors->any() && old('_modal') === 'create' ? 'true' : 'false' }},
     editModal: false,
     editItem: { id_pengguna: '', nama_lengkap: '', email: '', nim_nip: '', no_hp: '', id_kampus: '' },
@@ -12,12 +13,13 @@
         this.editItem = Object.assign({}, item);
         this.editModal = true;
     }
-}">
-    <div class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+}" class="flex-1 flex flex-col">
+    <div x-init="initPager($el)" class="flex-1 flex flex-col justify-between rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+        <div>
         <!-- Header Sejajar dengan Tombol Tambah / Terbitkan Akun Admin -->
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-6 py-4">
+        <div data-tk-card-header class="tk-card-head-row flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-4 py-4 sm:px-6">
             <div>
-                <h2 class="font-display text-lg font-bold text-slate-900">Daftar Admin Kampus ({{ $adminList->total() }})</h2>
+                <h2 class="font-display text-lg font-bold text-slate-900">Daftar Admin Kampus ({{ $adminList->count() }})</h2>
                 <p class="mt-0.5 text-xs text-slate-500">Setiap Admin Kampus mengelola posko, loker, dan klaim pada kampusnya sendiri.</p>
             </div>
             <button type="button" @click="createModal = true"
@@ -30,7 +32,7 @@
         </div>
 
         <div class="overflow-x-auto">
-            <table class="w-full text-left text-sm">
+            <table class="tk-mobile-table w-full text-left text-sm">
                 <thead class="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500">
                     <tr>
                         <th class="px-5 py-3.5">Nama</th>
@@ -52,19 +54,21 @@
                                 'id_kampus' => $adm->id_kampus,
                             ];
                         @endphp
-                        <tr>
-                            <td class="px-5 py-4">
-                                <p class="font-semibold text-slate-900">{{ $adm->nama_lengkap }}</p>
-                                <p class="font-mono text-[11px] text-slate-500">{{ $adm->nim_nip }}</p>
+                        <tr data-tk-row x-show="isRowVisible({{ $loop->index }})">
+                            <td data-label="Nama" class="px-5 py-4">
+                                <div class="min-w-0">
+                                    <p class="font-semibold text-slate-900">{{ $adm->nama_lengkap }}</p>
+                                    <p class="font-mono text-[11px] text-slate-500">{{ $adm->nim_nip }}</p>
+                                </div>
                             </td>
-                            <td class="px-5 py-4 text-xs text-slate-700">{{ $adm->email }}</td>
-                            <td class="px-5 py-4 text-xs">
+                            <td data-label="Email" class="px-5 py-4 text-xs text-slate-700">{{ $adm->email }}</td>
+                            <td data-label="Kampus" class="px-5 py-4 text-xs">
                                 <span class="inline-flex rounded-full bg-blue-50 px-2.5 py-0.5 font-semibold text-blue-700">
                                     {{ $adm->kampus?->nama_kampus ?? '-' }}
                                 </span>
                             </td>
-                            <td class="px-5 py-4 text-xs text-slate-700">{{ $adm->no_hp }}</td>
-                            <td class="px-5 py-4 text-right whitespace-nowrap">
+                            <td data-label="Kontak" class="px-5 py-4 text-xs text-slate-700">{{ $adm->no_hp }}</td>
+                            <td data-label="Aksi" class="tk-cell-actions px-5 py-4 text-right whitespace-nowrap">
                                 <div class="inline-flex items-center gap-1.5">
                                     <button type="button"
                                             @click='openEdit(@json($payload))'
@@ -99,8 +103,9 @@
                 </tbody>
             </table>
         </div>
+        </div>
 
-        @include('partials.table-pager', ['paginator' => $adminList])
+        @include('partials.table-pager')
     </div>
 
     <!-- Modal Terbitkan Akun Admin -->
@@ -143,7 +148,7 @@
                            placeholder="posko@kampus.ac.id"
                            class="mt-1.5 block w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm">
                 </div>
-                <div class="grid grid-cols-2 gap-3">
+                <div class="tk-modal-grid-2">
                     <div>
                         <label class="block text-sm font-medium text-slate-700">NIP / Kode Petugas</label>
                         <input type="text" name="nim_nip" value="{{ old('nim_nip') }}" required maxlength="30"
@@ -157,7 +162,7 @@
                                class="mt-1.5 block w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm">
                     </div>
                 </div>
-                <div class="grid grid-cols-2 gap-3">
+                <div class="tk-modal-grid-2">
                     <div>
                         <label class="block text-sm font-medium text-slate-700">Kata Sandi</label>
                         <input type="password" name="password" required minlength="8"
@@ -214,7 +219,7 @@
                     <input type="email" name="email" x-model="editItem.email" required maxlength="150"
                            class="mt-1.5 block w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm">
                 </div>
-                <div class="grid grid-cols-2 gap-3">
+                <div class="tk-modal-grid-2">
                     <div>
                         <label class="block text-sm font-medium text-slate-700">NIP / Kode</label>
                         <input type="text" name="nim_nip" x-model="editItem.nim_nip" required maxlength="30"
