@@ -11,7 +11,7 @@
         <a href="{{ route('barang.detail', $barang->id_barang) }}" class="hover:text-blue-600">&larr; Kembali ke Detail Barang</a>
     </div>
 
-    <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+    <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-8">
         <div class="flex flex-wrap items-center gap-2">
             @if ($isLintasKampus)
                 <span class="inline-flex rounded-full border border-violet-200 bg-violet-50 px-3 py-1 text-xs font-semibold text-violet-700">
@@ -30,10 +30,12 @@
         </p>
 
         <!-- Ringkasan barang -->
-        <div class="mt-5 flex items-center gap-4 rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
-            <img src="{{ ImagePrivacyService::publicUrl($barang->foto_publik) }}"
-                 alt="Foto disamarkan {{ $barang->nama_barang }}"
-                 class="h-20 w-20 shrink-0 rounded-xl object-cover">
+        <div class="mt-5 tk-responsive-row rounded-2xl border border-slate-200 bg-slate-50/70 p-4 sm:items-center">
+            <div class="h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-slate-100">
+                <img src="{{ ImagePrivacyService::publicUrl($barang->foto_publik) }}"
+                     alt="Foto disamarkan {{ $barang->nama_barang }}"
+                     class="h-full w-full object-cover tk-blur-privacy">
+            </div>
             <div class="text-sm">
                 <p class="font-semibold text-slate-900">{{ $barang->nama_barang }} <span class="font-mono text-xs text-slate-500">({{ $barang->id_barang }})</span></p>
                 <p class="text-xs text-slate-600">{{ $barang->kampus->nama_kampus }} &bull; {{ $barang->lokasi->nama_gedung }}</p>
@@ -70,7 +72,7 @@
                           class="mt-1.5 block w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20">{{ old('jawaban_pengklaim') }}</textarea>
             </div>
 
-            <div class="flex items-center justify-end gap-3 pt-2">
+            <div class="flex flex-wrap items-center justify-end gap-3 pt-2">
                 <a href="{{ route('barang.detail', $barang->id_barang) }}"
                    class="rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">
                     Batal

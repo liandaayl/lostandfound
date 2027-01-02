@@ -32,7 +32,7 @@
         </div>
 
         <div class="overflow-x-auto">
-            <table class="w-full text-left text-sm">
+            <table class="tk-mobile-table w-full text-left text-sm">
                 <thead class="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500">
                     <tr>
                         <th class="px-6 py-3.5">Barang</th>
@@ -55,27 +55,31 @@
                             ];
                         @endphp
                         <tr>
-                            <td class="px-6 py-4">
-                                <p class="font-semibold text-slate-900">{{ $item->nama_barang }}</p>
-                                <p class="font-mono text-xs text-slate-500">{{ $item->id_barang }} &bull; Lapor {{ $item->waktu_lapor->format('d M Y') }}</p>
+                            <td data-label="Barang" class="px-6 py-4">
+                                <div class="min-w-0">
+                                    <p class="font-semibold text-slate-900">{{ $item->nama_barang }}</p>
+                                    <p class="font-mono text-xs text-slate-500">{{ $item->id_barang }} &bull; Lapor {{ $item->waktu_lapor->format('d M Y') }}</p>
+                                </div>
                             </td>
-                            <td class="px-6 py-4">
-                                <span class="text-xs font-semibold text-slate-800">{{ $item->kategori_barang }}</span>
-                                @if ($isSensitif)
-                                    <span class="mt-1 block w-fit rounded-full border border-cyan-200 bg-cyan-50 px-2 py-0.5 text-[11px] font-semibold text-cyan-800">
-                                        Sensitif (Dilindungi)
-                                    </span>
-                                @endif
+                            <td data-label="Kategori" class="px-6 py-4">
+                                <div class="min-w-0">
+                                    <span class="text-xs font-semibold text-slate-800">{{ $item->kategori_barang }}</span>
+                                    @if ($isSensitif)
+                                        <span class="mt-1 block w-fit rounded-full border border-cyan-200 bg-cyan-50 px-2 py-0.5 text-[11px] font-semibold text-cyan-800">
+                                            Sensitif (Dilindungi)
+                                        </span>
+                                    @endif
+                                </div>
                             </td>
-                            <td class="px-6 py-4 text-xs text-slate-600">
+                            <td data-label="Loker &amp; Posko" class="px-6 py-4 text-xs text-slate-600">
                                 {{ $item->loker?->kode_loker ?? '-' }} &bull; {{ $item->loker?->posko?->nama_posko ?? '-' }}
                             </td>
-                            <td class="px-6 py-4">
+                            <td data-label="Sisa Hari" class="px-6 py-4">
                                 <span class="inline-flex rounded-full border border-rose-200 bg-rose-50 px-2.5 py-0.5 text-xs font-semibold text-rose-700">
                                     {{ $item->sisa_hari }} hari
                                 </span>
                             </td>
-                            <td class="px-6 py-4 text-right">
+                            <td data-label="Aksi" class="tk-cell-actions px-6 py-4 text-right">
                                 <button type="button" @click='openRetensi(@json($payload))'
                                         class="rounded-xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-700">
                                     Proses Retensi
@@ -100,7 +104,7 @@
             <h2 class="font-display text-lg font-bold text-slate-900">Monitoring Masa Simpan Barang Tersedia di Posko</h2>
         </div>
         <div class="overflow-x-auto">
-            <table class="w-full text-left text-sm">
+            <table class="tk-mobile-table w-full text-left text-sm">
                 <thead class="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500">
                     <tr>
                         <th class="px-6 py-3.5">Barang</th>
@@ -112,13 +116,15 @@
                 <tbody class="divide-y divide-slate-100">
                     @forelse ($activeMonitoring as $item)
                         <tr>
-                            <td class="px-6 py-3.5">
-                                <span class="font-semibold text-slate-900">{{ $item->nama_barang }}</span>
-                                <span class="ml-2 font-mono text-xs text-slate-500">{{ $item->id_barang }}</span>
+                            <td data-label="Barang" class="px-6 py-3.5">
+                                <div class="min-w-0">
+                                    <span class="font-semibold text-slate-900">{{ $item->nama_barang }}</span>
+                                    <span class="ml-2 font-mono text-xs text-slate-500">{{ $item->id_barang }}</span>
+                                </div>
                             </td>
-                            <td class="px-6 py-3.5 text-xs text-slate-700">{{ $item->kategori_barang }}</td>
-                            <td class="px-6 py-3.5 text-xs text-slate-600">{{ $item->loker?->kode_loker ?? '-' }} ({{ $item->loker?->posko?->nama_posko ?? '-' }})</td>
-                            <td class="px-6 py-3.5">
+                            <td data-label="Kategori" class="px-6 py-3.5 text-xs text-slate-700">{{ $item->kategori_barang }}</td>
+                            <td data-label="Loker" class="px-6 py-3.5 text-xs text-slate-600">{{ $item->loker?->kode_loker ?? '-' }} ({{ $item->loker?->posko?->nama_posko ?? '-' }})</td>
+                            <td data-label="Sisa Masa Simpan" class="px-6 py-3.5">
                                 <span class="inline-flex rounded-full border px-2.5 py-0.5 text-xs font-semibold {{ $item->sisa_hari <= 5 ? 'border-amber-200 bg-amber-50 text-amber-800' : 'border-emerald-200 bg-emerald-50 text-emerald-700' }}">
                                     {{ $item->sisa_hari }} hari tersisa
                                 </span>
@@ -140,7 +146,7 @@
             <h2 class="font-display text-lg font-bold text-slate-900">Riwayat Barang Telah Diretensi</h2>
         </div>
         <div class="overflow-x-auto">
-            <table class="w-full text-left text-sm">
+            <table class="tk-mobile-table w-full text-left text-sm">
                 <thead class="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500">
                     <tr>
                         <th class="px-6 py-3.5">Barang</th>
@@ -152,17 +158,19 @@
                 <tbody class="divide-y divide-slate-100">
                     @forelse ($historyList as $h)
                         <tr>
-                            <td class="px-6 py-3.5">
-                                <span class="font-semibold text-slate-900">{{ $h->nama_barang }}</span>
-                                <span class="ml-2 font-mono text-xs text-slate-500">{{ $h->id_barang }}</span>
+                            <td data-label="Barang" class="px-6 py-3.5">
+                                <div class="min-w-0">
+                                    <span class="font-semibold text-slate-900">{{ $h->nama_barang }}</span>
+                                    <span class="ml-2 font-mono text-xs text-slate-500">{{ $h->id_barang }}</span>
+                                </div>
                             </td>
-                            <td class="px-6 py-3.5 text-xs text-slate-700">{{ $h->kategori_barang }}</td>
-                            <td class="px-6 py-3.5">
+                            <td data-label="Kategori" class="px-6 py-3.5 text-xs text-slate-700">{{ $h->kategori_barang }}</td>
+                            <td data-label="Status Akhir" class="px-6 py-3.5">
                                 <span class="inline-flex rounded-full border px-2.5 py-0.5 text-xs font-semibold {{ DomainKategori::statusBarangBadgeClass($h->status_barang) }}">
                                     {{ $h->status_barang }}
                                 </span>
                             </td>
-                            <td class="px-6 py-3.5 text-xs text-slate-500">{{ $h->waktu_lapor->format('d M Y') }}</td>
+                            <td data-label="Waktu Lapor" class="px-6 py-3.5 text-xs text-slate-500">{{ $h->waktu_lapor->format('d M Y') }}</td>
                         </tr>
                     @empty
                         <tr>

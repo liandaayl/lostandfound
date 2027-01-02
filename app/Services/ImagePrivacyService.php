@@ -19,6 +19,24 @@ class ImagePrivacyService
     }
 
     /**
+     * Generate strong irreversible blur copy (strips EXIF and tiny details).
+     */
+    public function blurBinary(string $binary): string
+    {
+        $img = $this->manager->decodeBinary($binary)->orient();
+        $maxDim = min(900, max(480, $img->width(), $img->height()));
+
+        $blurred = $img
+            ->scaleDown(width: 48, height: 48)
+            ->blur(32)
+            ->scale(width: $maxDim, height: $maxDim)
+            ->blur(14)
+            ->encode(new JpegEncoder(quality: 82, strip: true));
+
+        return (string) $blurred;
+    }
+
+    /**
      * Store original photo privately for Admin Kampus and generate blurred copy for public catalog.
      *
      * @return array{foto_asli_admin: string, foto_publik: string}
@@ -34,19 +52,47 @@ class ImagePrivacyService
         Storage::disk('local')->putFileAs('temuan_asli', $file, $origFilename);
 
         // 2. Salinan blur server-side kuat + strip EXIF untuk katalog publik
-        $blurred = $this->manager
-            ->decodeBinary($file->get())
-            ->orient()
-            ->scaleDown(width: 900)
-            ->blur(35)
-            ->encode(new JpegEncoder(quality: 82, strip: true));
-
-        Storage::disk('public')->put("temuan_publik/{$blurFilename}", (string) $blurred);
+        Storage::disk('public')->put(
+            "temuan_publik/{$blurFilename}",
+            $this->blurBinary($file->get())
+        );
 
         return [
             'foto_asli_admin' => "temuan_asli/{$origFilename}",
             'foto_publik' => "temuan_publik/{$blurFilename}",
         ];
+    }
+
+    /**
+     * Re-process existing uploaded temuan photos so older weak blurs become strongly obscured.
+     */
+    public function reblurExistingTemuanPhotos(): int
+    {
+        $updated = 0;
+
+        foreach (\App\Models\BarangTemuan::query()->cursor() as $barang) {
+            $asliPath = ltrim((string) $barang->foto_asli_admin, '/');
+            $publikPath = ltrim((string) $barang->foto_publik, '/');
+
+            if ($asliPath === '' || ! str_starts_with($asliPath, 'temuan_asli/')) {
+                continue;
+            }
+
+            if (! Storage::disk('local')->exists($asliPath)) {
+                continue;
+            }
+
+            $binary = Storage::disk('local')->get($asliPath);
+            if ($publikPath === '' || ! str_starts_with($publikPath, 'temuan_publik/')) {
+                $publikPath = 'temuan_publik/'.pathinfo($asliPath, PATHINFO_FILENAME).'.jpg';
+                $barang->update(['foto_publik' => $publikPath]);
+            }
+
+            Storage::disk('public')->put($publikPath, $this->blurBinary($binary));
+            $updated++;
+        }
+
+        return $updated;
     }
 
     /**

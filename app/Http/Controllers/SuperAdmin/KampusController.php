@@ -17,8 +17,7 @@ class KampusController extends Controller
     {
         $kampusList = Kampus::withCount(['pengguna', 'poskoKeamanan', 'barangTemuan'])
             ->orderBy('id_kampus')
-            ->paginate(7)
-            ->withQueryString();
+            ->get();
 
         return view('superadmin.kampus', [
             'kampusList' => $kampusList,

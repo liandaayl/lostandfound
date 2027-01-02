@@ -21,8 +21,7 @@ class PoskoController extends Controller
                 'loker as loker_kosong_count' => fn ($q) => $q->where('status_loker', 'Kosong'),
             ])
             ->orderBy('nama_posko')
-            ->paginate(7)
-            ->withQueryString();
+            ->get();
 
         return view('admin.master.posko', [
             'poskoList' => $poskoList,

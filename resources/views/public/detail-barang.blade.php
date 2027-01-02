@@ -7,8 +7,8 @@
 @section('title', $barang->nama_barang . ' — Detail Barang Temuan | LostFound Campus')
 
 @section('content')
-<div class="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
-    <div class="mb-6 flex items-center gap-2 text-xs font-medium text-slate-500">
+<div class="mx-auto max-w-5xl py-1 sm:py-3">
+    <div class="mb-5 flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs font-medium text-slate-500">
         <a href="{{ route('home') }}" class="hover:text-blue-600">Beranda</a>
         <span>/</span>
         <a href="{{ route('kampus.show', $barang->id_kampus) }}" class="hover:text-blue-600">{{ $barang->kampus->nama_kampus }}</a>
@@ -19,10 +19,10 @@
     <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
         <div class="grid md:grid-cols-12">
             <!-- Blurred photo -->
-            <div class="relative bg-slate-100 md:col-span-5">
+            <div class="relative overflow-hidden bg-slate-100 md:col-span-5">
                 <img src="{{ ImagePrivacyService::publicUrl($barang->foto_publik) }}"
                      alt="Foto disamarkan {{ $barang->nama_barang }}"
-                     class="h-full min-h-[280px] w-full object-cover">
+                     class="h-full min-h-[280px] w-full object-cover tk-blur-privacy">
                 <div class="absolute inset-x-4 bottom-4 rounded-xl bg-slate-900/80 p-3 text-xs text-white backdrop-blur-xs">
                     <p class="font-semibold">Foto Disamarkan</p>
                     <p class="mt-0.5 text-slate-200">Foto asli hanya dilihat petugas Posko Keamanan saat verifikasi klaim.</p>
@@ -79,6 +79,10 @@
                         @if (auth()->check() && ! auth()->user()->isMahasiswa())
                             <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs text-slate-600">
                                 Anda masuk sebagai <strong>{{ auth()->user()->role }}</strong>. Pengajuan klaim mahasiswa hanya tersedia untuk akun Mahasiswa (atau melalui Klaim Manual di Panel Admin).
+                            </div>
+                        @elseif ($isPenemuSendiri ?? false)
+                            <div class="rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-xs leading-relaxed text-amber-900">
+                                <strong>Laporan Anda Sendiri:</strong> Anda adalah pelapor penemuan barang ini sehingga akun Anda tidak dapat mengajukan klaim kepemilikan atas barang tersebut.
                             </div>
                         @else
                             <a href="{{ route('klaim.create', $barang->id_barang) }}"

@@ -8,7 +8,7 @@
     <!-- Top Row: Aktivitas Sistem + Lokasi Kampus Aktif -->
     <div class="grid gap-6 lg:grid-cols-12">
         <!-- Left Column: Statistik Aktivitas Sistem -->
-        <section class="tk-glass rounded-2xl p-6 lg:col-span-5 flex flex-col justify-between">
+        <section class="tk-glass rounded-2xl p-4 sm:p-6 lg:col-span-5 flex flex-col justify-between">
             <div>
                 <h2 class="font-display text-xl font-bold text-slate-900">Ringkasan Aktivitas</h2>
                 <p class="mt-1 text-xs text-slate-500">
@@ -16,56 +16,56 @@
                 </p>
 
                 <div class="mt-5 divide-y divide-slate-100">
-                    <div class="flex items-center justify-between py-3.5">
-                        <div>
+                    <div class="flex items-center justify-between gap-3 py-3.5">
+                        <div class="min-w-0">
                             <p class="text-xs font-medium text-slate-500">Barang di Posko</p>
                             <p class="mt-0.5 font-display text-2xl font-bold text-slate-900">
                                 {{ $stats['total_tersedia'] }} <span class="text-sm font-medium text-slate-500">dari {{ $stats['total_barang'] }}</span>
                             </p>
                         </div>
-                        <span class="text-xs font-semibold text-emerald-700">{{ $stats['total_selesai'] }} selesai</span>
+                        <span class="shrink-0 text-xs font-semibold text-emerald-700">{{ $stats['total_selesai'] }} selesai</span>
                     </div>
 
-                    <div class="flex items-center justify-between py-3.5">
-                        <div>
+                    <div class="flex items-center justify-between gap-3 py-3.5">
+                        <div class="min-w-0">
                             <p class="text-xs font-medium text-slate-500">Tingkat Pengembalian</p>
                             <p class="mt-0.5 font-display text-2xl font-bold text-slate-900">{{ $stats['rasio_kembali'] }}%</p>
                         </div>
-                        <span class="inline-flex items-center gap-1.5 text-xs font-medium text-blue-700">
+                        <span class="inline-flex shrink-0 items-center gap-1.5 text-xs font-medium text-blue-700">
                             <span class="h-2 w-2 rounded-full bg-blue-600"></span>
                             Terselesaikan
                         </span>
                     </div>
 
-                    <div class="flex items-center justify-between py-3.5">
-                        <div>
+                    <div class="flex items-center justify-between gap-3 py-3.5">
+                        <div class="min-w-0">
                             <p class="text-xs font-medium text-slate-500">Klaim Lintas Kampus</p>
                             <p class="mt-0.5 font-display text-2xl font-bold text-slate-900">{{ $stats['total_lintas_kampus'] }}</p>
                         </div>
-                        <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-violet-700">
+                        <span class="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold text-violet-700">
                             <span class="h-2 w-2 rounded-full" style="background-color: #7C3AED;"></span>
                             Antar kampus
                         </span>
                     </div>
 
-                    <div class="flex items-center justify-between py-3.5">
-                        <div>
+                    <div class="flex items-center justify-between gap-3 py-3.5">
+                        <div class="min-w-0">
                             <p class="text-xs font-medium text-slate-500">Pengumuman Hilang Aktif</p>
                             <p class="mt-0.5 font-display text-2xl font-bold text-slate-900">{{ $stats['total_pengumuman_aktif'] }}</p>
                         </div>
-                        <span class="text-xs font-semibold text-amber-700">Sedang dicari</span>
+                        <span class="shrink-0 text-xs font-semibold text-amber-700">Sedang dicari</span>
                     </div>
                 </div>
             </div>
 
-            <div class="mt-4 flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3 text-xs">
-                <span class="text-slate-600">Loker tersedia / total &bull; {{ $stats['total_mahasiswa'] }} mahasiswa</span>
-                <span class="font-display text-base font-bold text-emerald-700">{{ $stats['total_loker_kosong'] }}/{{ $stats['total_loker'] }}</span>
+            <div class="mt-4 flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-xs">
+                <span class="min-w-0 text-slate-600">Loker tersedia / total &bull; {{ $stats['total_mahasiswa'] }} mahasiswa</span>
+                <span class="shrink-0 font-display text-base font-bold text-emerald-700">{{ $stats['total_loker_kosong'] }}/{{ $stats['total_loker'] }}</span>
             </div>
         </section>
 
         <!-- Right Column: Tanda Aktif Lokasi Tiap Kampus -->
-        <section class="tk-glass rounded-2xl p-6 lg:col-span-7 flex flex-col justify-between">
+        <section class="tk-glass rounded-2xl p-4 sm:p-6 lg:col-span-7 flex flex-col justify-between">
             <div>
                 <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
                     <div>
@@ -108,7 +108,7 @@
 
     <!-- Bottom Charts: 14-Day Activity Pill-Bars & Claim Proportion -->
     <div class="grid gap-6 lg:grid-cols-12">
-        <section class="tk-glass rounded-2xl p-6 lg:col-span-8">
+        <section class="tk-glass rounded-2xl p-4 sm:p-6 lg:col-span-8">
             <div class="flex flex-wrap items-start justify-between gap-4">
                 <div>
                     <p class="text-xs font-medium text-slate-500">Aktivitas Sistem (14 Hari Terakhir)</p>
@@ -133,7 +133,7 @@
             </div>
         </section>
 
-        <section class="tk-glass rounded-2xl p-6 lg:col-span-4">
+        <section class="tk-glass rounded-2xl p-4 sm:p-6 lg:col-span-4">
             <div>
                 <h2 class="font-display text-lg font-bold text-slate-900">Asal Pengajuan Klaim</h2>
                 <p class="text-xs text-slate-500">Proporsi internal, lintas kampus, dan umum.</p>

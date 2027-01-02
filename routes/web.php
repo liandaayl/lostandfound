@@ -26,7 +26,6 @@ use Illuminate\Support\Facades\Storage;
 Route::get('/', [PublicController::class, 'index'])->name('home');
 Route::get('/kampus/{id_kampus}', [PublicController::class, 'showKampus'])->name('kampus.show');
 Route::get('/barang/{id_barang}', [PublicController::class, 'detailBarang'])->name('barang.detail');
-Route::get('/api/kampus/{id_kampus}/lokasi', [PublicController::class, 'getLokasiByKampus'])->name('api.kampus.lokasi');
 Route::get('/media-publik/{path}', function (string $path) {
     $clean = ltrim(str_replace('\\', '/', $path), '/');
     if (str_contains($clean, '..') || (! str_starts_with($clean, 'temuan_publik/') && ! str_starts_with($clean, 'pengumuman_hilang/'))) {

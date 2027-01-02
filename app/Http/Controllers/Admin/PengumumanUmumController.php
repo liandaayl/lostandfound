@@ -43,8 +43,7 @@ class PengumumanUmumController extends Controller
         $daftarPengumuman = $query
             ->orderByRaw("CASE WHEN status_pengumuman = 'Dicari' THEN 0 ELSE 1 END")
             ->orderByDesc('waktu_posting')
-            ->paginate(7)
-            ->withQueryString();
+            ->get();
 
         $counts = [
             'total' => PengumumanHilang::where('id_kampus', $idKampus)->count(),

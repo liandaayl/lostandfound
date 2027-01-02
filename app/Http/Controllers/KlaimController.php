@@ -29,10 +29,16 @@ class KlaimController extends Controller
                 'id_kampus',
                 'id_lokasi',
                 'id_loker',
+                'id_penemu',
             ])
             ->with(['kampus', 'lokasi', 'loker.posko'])
             ->where('id_barang', $id_barang)
             ->firstOrFail();
+
+        if ($barang->id_penemu === $request->user()->id_pengguna) {
+            return redirect()->route('barang.detail', $id_barang)
+                ->with('error', 'Akun penemu tidak dapat mengajukan klaim untuk barang yang dilaporkannya sendiri.');
+        }
 
         if ($barang->status_barang !== 'Tersedia di Posko') {
             return redirect()->route('barang.detail', $id_barang)
@@ -71,6 +77,10 @@ class KlaimController extends Controller
 
                 if ($barang->status_barang !== 'Tersedia di Posko') {
                     throw new \RuntimeException('Barang ini sudah tidak tersedia untuk diajukan klaim.');
+                }
+
+                if ($barang->id_penemu === $request->user()->id_pengguna) {
+                    throw new \RuntimeException('Akun penemu tidak dapat mengajukan klaim untuk barang yang dilaporkannya sendiri.');
                 }
 
                 $kode = $idGenerator->generate('klaim');

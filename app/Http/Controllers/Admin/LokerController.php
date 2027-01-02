@@ -26,8 +26,7 @@ class LokerController extends Controller
             ->whereHas('posko', fn ($q) => $q->where('id_kampus', $idKampus))
             ->orderBy('id_posko')
             ->orderBy('kode_loker')
-            ->paginate(7)
-            ->withQueryString();
+            ->get();
 
         return view('admin.master.loker', [
             'poskoList' => $poskoList,

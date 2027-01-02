@@ -10,6 +10,83 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <script>
+        window.tkTablePager = function (totalRows) {
+            return {
+                totalRows: Number(totalRows || 0),
+                page: 1,
+                perPage: 8,
+                cachedRowH: 0,
+                pagerCard: null,
+
+                totalPages() {
+                    return Math.max(1, Math.ceil(this.totalRows / Math.max(1, this.perPage)));
+                },
+                startIndex() {
+                    return this.totalRows === 0 ? 0 : (this.page - 1) * this.perPage;
+                },
+                endIndex() {
+                    return Math.min(this.totalRows, this.page * this.perPage);
+                },
+                isRowVisible(idx) {
+                    return idx >= this.startIndex() && idx < this.endIndex();
+                },
+                goToPage(p) {
+                    const maxPage = this.totalPages();
+                    if (p < 1) p = 1;
+                    if (p > maxPage) p = maxPage;
+                    this.page = p;
+                },
+                recalcPerPage() {
+                    if (!this.pagerCard || this.totalRows === 0) return;
+                    if (window.innerWidth < 1024) {
+                        this.perPage = window.innerWidth < 768 ? 4 : 8;
+                        if (this.page > this.totalPages()) this.page = this.totalPages();
+                        return;
+                    }
+
+                    const cardRect = this.pagerCard.getBoundingClientRect();
+                    const cardTopDoc = cardRect.top + window.scrollY;
+                    const targetCardHeight = (window.innerHeight - 16) - cardTopDoc;
+                    if (targetCardHeight < 220) return;
+
+                    const headerEl = this.pagerCard.querySelector('[data-tk-card-header]');
+                    const theadEl = this.pagerCard.querySelector('thead');
+                    const pagerEl = this.pagerCard.querySelector('[data-tk-pager-footer]');
+
+                    const rows = Array.from(this.pagerCard.querySelectorAll('tbody tr[data-tk-row]'));
+                    const visibleRow = rows.find(r => r.offsetParent !== null);
+                    if (visibleRow) {
+                        const h = visibleRow.getBoundingClientRect().height;
+                        if (h > 20) this.cachedRowH = h;
+                    }
+
+                    const headerH = headerEl ? headerEl.getBoundingClientRect().height : 80;
+                    const theadH = theadEl ? theadEl.getBoundingClientRect().height : 44;
+                    const pagerH = pagerEl ? pagerEl.getBoundingClientRect().height : 69;
+                    const rowH = this.cachedRowH > 20 ? this.cachedRowH : 62;
+
+                    const availableBody = targetCardHeight - headerH - theadH - pagerH - 6;
+                    const fit = Math.max(4, Math.min(25, Math.floor(availableBody / rowH)));
+                    this.perPage = fit;
+                    if (this.page > this.totalPages()) {
+                        this.page = this.totalPages();
+                    }
+                },
+                initPager(cardEl) {
+                    this.pagerCard = cardEl;
+                    this.$nextTick(() => {
+                        this.recalcPerPage();
+                        setTimeout(() => this.recalcPerPage(), 80);
+                    });
+                    if (document.fonts && document.fonts.ready) {
+                        document.fonts.ready.then(() => this.recalcPerPage());
+                    }
+                    window.addEventListener('resize', () => this.recalcPerPage());
+                }
+            };
+        };
+    </script>
     <style>
         .tk-canvas {
             background:
@@ -53,6 +130,7 @@
             padding: 0;
             gap: 0;
             align-items: stretch;
+            overflow-x: clip;
         }
         .tk-sidebar {
             border-radius: 0;
@@ -76,11 +154,150 @@
             }
         }
         .tk-main-wrap {
-            padding: 1rem;
+            width: 100%;
+            min-width: 0;
+            padding: 0.75rem;
+        }
+        @media (min-width: 640px) {
+            .tk-main-wrap {
+                padding: 1rem;
+            }
         }
         @media (min-width: 1024px) {
             .tk-main-wrap {
                 padding: 0;
+                min-height: calc(100vh - 2rem);
+            }
+        }
+        :where(.grid) {
+            grid-template-columns: minmax(0, 1fr);
+        }
+        :where(.grid > *) {
+            min-width: 0;
+        }
+        canvas {
+            max-width: 100% !important;
+        }
+        @media (max-width: 639px) {
+            .tk-filter-bar {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0.75rem;
+            }
+            .tk-filter-pills {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 0.5rem;
+                width: 100%;
+            }
+            .tk-filter-pills > a {
+                justify-content: center;
+                text-align: center;
+                width: 100%;
+                padding-left: 0.5rem;
+                padding-right: 0.5rem;
+            }
+            .tk-filter-pills > a.tk-pill-span-2 {
+                grid-column: span 2 / span 2;
+            }
+            .tk-toolbar-cta {
+                width: 100%;
+                justify-content: center;
+                text-align: center;
+            }
+            .tk-card-head-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .tk-card-head-row > button,
+            .tk-card-head-row > a {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+        .tk-panel-topbar {
+            min-height: 4rem;
+        }
+        .tk-badge-truncate {
+            max-width: 10.5rem;
+        }
+        @media (min-width: 640px) {
+            .tk-badge-truncate {
+                max-width: none;
+            }
+        }
+        .tk-modal-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(1, minmax(0, 1fr));
+            gap: 0.75rem;
+        }
+        @media (min-width: 640px) {
+            .tk-modal-grid-2 {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+        [class*="overflow-x-auto"] {
+            -webkit-overflow-scrolling: touch;
+        }
+        @media (max-width: 767px) {
+            table.tk-mobile-table {
+                display: block;
+                width: 100%;
+            }
+            table.tk-mobile-table thead {
+                display: none;
+            }
+            table.tk-mobile-table tbody {
+                display: block;
+                width: 100%;
+            }
+            table.tk-mobile-table tbody tr {
+                display: block;
+                width: 100%;
+                padding: 0.75rem 1rem;
+            }
+            table.tk-mobile-table td[data-label] {
+                display: flex;
+                align-items: flex-start;
+                justify-content: space-between;
+                gap: 0.75rem;
+                width: 100%;
+                padding: 0.26rem 0 !important;
+                text-align: right !important;
+                white-space: normal !important;
+                overflow-wrap: anywhere;
+            }
+            table.tk-mobile-table td[data-label]::before {
+                content: attr(data-label);
+                flex: 0 0 auto;
+                font-size: 0.6875rem;
+                font-weight: 600;
+                text-transform: uppercase;
+                letter-spacing: 0.03em;
+                color: #64748B;
+                text-align: left;
+                padding-top: 0.1rem;
+            }
+            table.tk-mobile-table td.tk-cell-main {
+                display: block;
+                width: 100%;
+                padding: 0 0 0.5rem 0 !important;
+                margin-bottom: 0.25rem;
+                border-bottom: 1px solid #F1F5F9;
+                text-align: left !important;
+                white-space: normal !important;
+            }
+            table.tk-mobile-table td.tk-cell-actions {
+                align-items: center;
+                margin-top: 0.35rem;
+                padding-top: 0.5rem !important;
+                border-top: 1px dashed #E2E8F0;
+            }
+            table.tk-mobile-table td[colspan] {
+                display: block;
+                width: 100%;
+                padding: 2rem 1rem !important;
+                text-align: center !important;
             }
         }
         @keyframes tkPulse {
@@ -259,32 +476,32 @@
 
         <!-- Content -->
         <div class="tk-main-wrap flex min-w-0 flex-1 flex-col gap-5">
-            <header class="tk-glass tk-topbar sticky top-0 z-20 flex h-16 items-center justify-between rounded-2xl px-5">
-                <div class="flex items-center gap-3">
-                    <button @click="sidebarOpen = true" type="button"
-                            class="rounded-xl border border-slate-200 bg-white p-2 text-slate-600 hover:bg-slate-100 lg:hidden">
+            <header class="tk-glass tk-topbar tk-panel-topbar sticky top-0 z-20 flex flex-wrap items-center justify-between gap-2.5 rounded-2xl px-4 py-2.5 sm:px-5">
+                <div class="flex min-w-0 flex-1 items-center gap-2.5">
+                    <button @click="sidebarOpen = true" type="button" aria-label="Buka Menu"
+                            class="shrink-0 rounded-xl border border-slate-200 bg-white p-2 text-slate-600 hover:bg-slate-100 lg:hidden">
                         <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
                         </svg>
                     </button>
-                    <h1 class="font-display text-lg font-bold text-slate-900">@yield('header', 'Dashboard')</h1>
+                    <h1 class="font-display text-base font-bold text-slate-900 truncate sm:text-lg">@yield('header', 'Dashboard')</h1>
                 </div>
-                <div class="flex items-center gap-2.5">
+                <div class="flex items-center gap-2 shrink-0">
                     @if (auth()->user()->kampus)
-                        <span class="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1.5 text-xs font-semibold text-blue-700">
-                            <span class="tk-live-dot h-2 w-2 rounded-full bg-emerald-600"></span>
-                            {{ auth()->user()->kampus->nama_kampus }}
+                        <span class="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700">
+                            <span class="tk-live-dot h-2 w-2 shrink-0 rounded-full bg-emerald-600"></span>
+                            <span class="tk-badge-truncate truncate">{{ auth()->user()->kampus->nama_kampus }}</span>
                         </span>
                     @else
-                        <span class="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1.5 text-xs font-semibold text-blue-700">
-                            <span class="tk-live-dot h-2 w-2 rounded-full bg-emerald-600"></span>
-                            Pusat Terintegrasi
+                        <span class="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700">
+                            <span class="tk-live-dot h-2 w-2 shrink-0 rounded-full bg-emerald-600"></span>
+                            <span>Pusat Terintegrasi</span>
                         </span>
                     @endif
                 </div>
             </header>
 
-            <main class="flex-1">
+            <main class="flex-1 flex flex-col min-w-0 w-full">
                 @if (session('success') || session('error') || session('info') || $errors->any())
                     <div class="mb-5">
                         @include('partials.toast')

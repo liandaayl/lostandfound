@@ -7,7 +7,7 @@
 @section('header', 'Verifikasi Klaim & Serah Terima Tahap 2')
 
 @section('content')
-<div class="space-y-6"
+<div class="flex-1 flex flex-col gap-6"
      x-data="{
          verifyModal: false,
          tahap2Modal: false,
@@ -23,36 +23,36 @@
      }">
 
     <!-- Filter & CTA -->
-    <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-        <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+    <div class="tk-filter-bar flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+        <div class="tk-filter-pills flex flex-wrap items-center gap-2 text-xs font-semibold">
             <a href="{{ route('admin.klaim.index') }}"
-               class="rounded-xl px-3.5 py-2 {{ $statusFilter === '' ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' }}">
+               class="inline-flex items-center rounded-xl px-3.5 py-2 {{ $statusFilter === '' ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' }}">
                 Semua Status
             </a>
             <a href="{{ route('admin.klaim.index', ['status' => 'Menunggu Verifikasi']) }}"
-               class="rounded-xl px-3.5 py-2 {{ $statusFilter === 'Menunggu Verifikasi' ? 'bg-amber-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' }}">
+               class="inline-flex items-center rounded-xl px-3.5 py-2 {{ $statusFilter === 'Menunggu Verifikasi' ? 'bg-amber-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' }}">
                 Menunggu Verifikasi
             </a>
             <a href="{{ route('admin.klaim.index', ['status' => 'Disetujui']) }}"
-               class="rounded-xl px-3.5 py-2 {{ $statusFilter === 'Disetujui' ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' }}">
+               class="inline-flex items-center rounded-xl px-3.5 py-2 {{ $statusFilter === 'Disetujui' ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' }}">
                 Disetujui
             </a>
             <a href="{{ route('admin.klaim.index', ['status' => 'Ditolak']) }}"
-               class="rounded-xl px-3.5 py-2 {{ $statusFilter === 'Ditolak' ? 'bg-rose-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' }}">
+               class="inline-flex items-center rounded-xl px-3.5 py-2 {{ $statusFilter === 'Ditolak' ? 'bg-rose-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' }}">
                 Ditolak
             </a>
         </div>
 
         <a href="{{ route('admin.klaim.manual') }}"
-           class="rounded-xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-700">
+           class="tk-toolbar-cta inline-flex items-center rounded-xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-700">
             + Klaim Non-Mahasiswa
         </a>
     </div>
 
     <!-- Table Monitoring Klaim -->
-    <div class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+    <div class="flex-1 rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
         <div class="overflow-x-auto">
-            <table class="w-full text-left text-sm">
+            <table class="tk-mobile-table w-full text-left text-sm">
                 <thead class="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500">
                     <tr>
                         <th class="px-5 py-3.5">Kode &amp; Waktu</th>
@@ -67,58 +67,70 @@
                 <tbody class="divide-y divide-slate-100">
                     @forelse ($klaimList as $item)
                         <tr>
-                            <td class="px-5 py-4 align-top">
-                                <p class="font-mono text-xs font-bold text-slate-800">{{ $item->kode_klaim }}</p>
-                                <p class="mt-0.5 text-[11px] text-slate-500">{{ \Carbon\Carbon::parse($item->waktu_klaim)->format('d M Y H:i') }}</p>
+                            <td data-label="Kode &amp; Waktu" class="px-5 py-4 align-top">
+                                <div class="min-w-0">
+                                    <p class="font-mono text-xs font-bold text-slate-800">{{ $item->kode_klaim }}</p>
+                                    <p class="mt-0.5 text-[11px] text-slate-500">{{ \Carbon\Carbon::parse($item->waktu_klaim)->format('d M Y H:i') }}</p>
+                                </div>
                             </td>
-                            <td class="px-5 py-4 align-top">
-                                <p class="font-semibold text-slate-900">{{ $item->nama_pengklaim }}</p>
-                                <p class="text-xs text-slate-600">{{ $item->asal_instansi_pengklaim }}</p>
-                                <p class="mt-0.5 font-mono text-[11px] text-slate-500">{{ $item->jenis_identitas }}: {{ $item->nomor_identitas }}</p>
+                            <td data-label="Pengklaim" class="px-5 py-4 align-top">
+                                <div class="min-w-0">
+                                    <p class="font-semibold text-slate-900">{{ $item->nama_pengklaim }}</p>
+                                    <p class="text-xs text-slate-600">{{ $item->asal_instansi_pengklaim }}</p>
+                                    <p class="mt-0.5 font-mono text-[11px] text-slate-500">{{ $item->jenis_identitas }}: {{ $item->nomor_identitas }}</p>
+                                </div>
                             </td>
-                            <td class="px-5 py-4 align-top">
-                                <p class="font-semibold text-slate-900">{{ $item->nama_barang }}</p>
-                                <p class="font-mono text-xs text-slate-500">{{ $item->id_barang }}</p>
+                            <td data-label="Barang" class="px-5 py-4 align-top">
+                                <div class="min-w-0">
+                                    <p class="font-semibold text-slate-900">{{ $item->nama_barang }}</p>
+                                    <p class="font-mono text-xs text-slate-500">{{ $item->id_barang }}</p>
+                                </div>
                             </td>
-                            <td class="px-5 py-4 align-top">
+                            <td data-label="Asal Pengklaim" class="px-5 py-4 align-top">
                                 <span class="inline-flex rounded-full border px-2.5 py-0.5 text-xs font-semibold {{ DomainKategori::integrasiBadgeClass($item->status_integrasi) }}">
                                     {{ $item->status_integrasi }}
                                 </span>
                             </td>
-                            <td class="px-5 py-4 align-top">
-                                <span class="inline-flex rounded-full border px-2.5 py-0.5 text-xs font-semibold {{ DomainKategori::statusKlaimBadgeClass($item->status_klaim) }}">
-                                    {{ $item->status_klaim }}
-                                </span>
-                                @if ($item->admin_verifikator)
-                                    <p class="mt-1 text-[11px] text-slate-500">Oleh: {{ $item->admin_verifikator }}</p>
-                                @endif
+                            <td data-label="Status Klaim" class="px-5 py-4 align-top">
+                                <div class="min-w-0">
+                                    <span class="inline-flex rounded-full border px-2.5 py-0.5 text-xs font-semibold {{ DomainKategori::statusKlaimBadgeClass($item->status_klaim) }}">
+                                        {{ $item->status_klaim }}
+                                    </span>
+                                    @if ($item->admin_verifikator)
+                                        <p class="mt-1 text-[11px] text-slate-500">Oleh: {{ $item->admin_verifikator }}</p>
+                                    @endif
+                                </div>
                             </td>
-                            <td class="px-5 py-4 align-top text-xs">
-                                @if ($item->kode_berita_acara_ambil)
-                                    <span class="font-mono font-semibold text-emerald-700">{{ $item->kode_berita_acara_ambil }}</span>
-                                    <p class="text-[11px] text-slate-500">{{ \Carbon\Carbon::parse($item->waktu_diambil)->format('d M Y H:i') }}</p>
-                                    <a href="{{ route('admin.media.serah-terima', $item->kode_berita_acara_ambil) }}" target="_blank"
-                                       class="mt-1 inline-block font-semibold text-blue-600 hover:underline">
-                                        Foto Bukti &rarr;
-                                    </a>
-                                @else
-                                    <span class="text-slate-400">Belum diambil</span>
-                                @endif
+                            <td data-label="Berita Acara" class="px-5 py-4 align-top text-xs">
+                                <div class="min-w-0">
+                                    @if ($item->kode_berita_acara_ambil)
+                                        <span class="font-mono font-semibold text-emerald-700">{{ $item->kode_berita_acara_ambil }}</span>
+                                        <p class="text-[11px] text-slate-500">{{ \Carbon\Carbon::parse($item->waktu_diambil)->format('d M Y H:i') }}</p>
+                                        <a href="{{ route('admin.media.serah-terima', $item->kode_berita_acara_ambil) }}" target="_blank"
+                                           class="mt-1 inline-block font-semibold text-blue-600 hover:underline">
+                                            Foto Bukti &rarr;
+                                        </a>
+                                    @else
+                                        <span class="text-slate-400">Belum diambil</span>
+                                    @endif
+                                </div>
                             </td>
-                            <td class="px-5 py-4 align-top text-right whitespace-nowrap">
-                                <button type="button"
-                                        @click='openVerify(@json($item))'
-                                        class="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">
-                                    {{ $item->status_klaim === 'Menunggu Verifikasi' ? 'Periksa & Verifikasi' : 'Detail Jawaban' }}
-                                </button>
-
-                                @if ($item->status_klaim === 'Disetujui' && ! $item->kode_berita_acara_ambil)
+                            <td data-label="Aksi" class="tk-cell-actions px-5 py-4 align-top text-right whitespace-nowrap">
+                                <div class="inline-flex flex-wrap justify-end gap-1.5">
                                     <button type="button"
-                                            @click='openTahap2(@json($item))'
-                                            class="mt-1.5 block w-full rounded-xl bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700">
-                                        Serah Terima Ambil
+                                            @click='openVerify(@json($item))'
+                                            class="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">
+                                        {{ $item->status_klaim === 'Menunggu Verifikasi' ? 'Periksa & Verifikasi' : 'Detail Jawaban' }}
                                     </button>
-                                @endif
+
+                                    @if ($item->status_klaim === 'Disetujui' && ! $item->kode_berita_acara_ambil)
+                                        <button type="button"
+                                                @click='openTahap2(@json($item))'
+                                                class="rounded-xl bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700">
+                                            Serah Terima Ambil
+                                        </button>
+                                    @endif
+                                </div>
                             </td>
                         </tr>
                     @empty

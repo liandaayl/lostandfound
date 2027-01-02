@@ -1,0 +1,474 @@
+{
+  "info": {
+    "name": "LostFound Campus API",
+    "description": "Koleksi REST API LostFound Campus (Publik, Auth Bearer Token, Mahasiswa, Admin Posko, dan Super Admin).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://lostandfound.test/api"
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "1. Publik (Tanpa Token)",
+      "item": [
+        {
+          "name": "Daftar Kategori",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "url": "{{base_url}}/kategori"
+          }
+        },
+        {
+          "name": "Daftar Provinsi (API Wilayah Indonesia - Pihak Ke-3)",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "url": "{{base_url}}/wilayah/provinces"
+          }
+        },
+        {
+          "name": "Daftar Kota/Kabupaten by Provinsi (API Wilayah Indonesia)",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "url": "{{base_url}}/wilayah/regencies/34"
+          }
+        },
+        {
+          "name": "Daftar Kampus Mitra",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "url": "{{base_url}}/kampus"
+          }
+        },
+        {
+          "name": "Lokasi Gedung by Kampus",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "url": "{{base_url}}/kampus/KMP001/lokasi"
+          }
+        },
+        {
+          "name": "Katalog Barang Temuan di Posko",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/barang-temuan?kampus=KMP001",
+              "host": ["{{base_url}}"],
+              "path": ["barang-temuan"],
+              "query": [
+                { "key": "kampus", "value": "KMP001" },
+                { "key": "kategori", "value": "", "disabled": true },
+                { "key": "q", "value": "", "disabled": true }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Detail Barang Temuan (Publik)",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "url": "{{base_url}}/barang-temuan/BRG0000003"
+          }
+        },
+        {
+          "name": "Papan Pengumuman Barang Hilang",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/pengumuman-hilang",
+              "host": ["{{base_url}}"],
+              "path": ["pengumuman-hilang"],
+              "query": [
+                { "key": "kampus", "value": "KMP001", "disabled": true },
+                { "key": "q", "value": "", "disabled": true }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Autentikasi",
+      "item": [
+        {
+          "name": "Register Mahasiswa",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    var res = pm.response.json();",
+                  "    if (res.data && res.data.token) { pm.collectionVariables.set('token', res.data.token); }",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama_lengkap\": \"Nama Mahasiswa\",\n  \"email\": \"nama@students.amikom.ac.id\",\n  \"nim_nip\": \"25.12.9999\",\n  \"no_hp\": \"081234567890\",\n  \"password\": \"password123\",\n  \"password_confirmation\": \"password123\",\n  \"device_name\": \"postman\"\n}"
+            },
+            "url": "{{base_url}}/auth/register"
+          }
+        },
+        {
+          "name": "Login (Auto Simpan Token)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    var res = pm.response.json();",
+                  "    if (res.data && res.data.token) { pm.collectionVariables.set('token', res.data.token); }",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"\",\n  \"password\": \"\",\n  \"device_name\": \"postman\"\n}"
+            },
+            "url": "{{base_url}}/auth/login"
+          }
+        },
+        {
+          "name": "Profil Saya (/auth/me)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/auth/me"
+          }
+        },
+        {
+          "name": "Logout (Cabut Token)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/auth/logout"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Mahasiswa",
+      "item": [
+        {
+          "name": "Aktivitas Saya",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/aktivitas-saya"
+          }
+        },
+        {
+          "name": "Lapor Barang Temuan",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "id_kampus", "value": "KMP001", "type": "text" },
+                { "key": "id_lokasi", "value": "LKS00001", "type": "text" },
+                { "key": "nama_barang", "value": "Charger Laptop", "type": "text" },
+                { "key": "kategori_barang", "value": "Elektronik", "type": "text" },
+                { "key": "deskripsi_publik", "value": "Ditemukan di ruang kelas lantai 2", "type": "text" },
+                { "key": "pertanyaan_rahasia", "value": "Apa merek dan stiker pada adaptor?", "type": "text" },
+                { "key": "jawaban_rahasia", "value": "Asus stiker biru", "type": "text" },
+                { "key": "foto", "type": "file", "src": [] }
+              ]
+            },
+            "url": "{{base_url}}/lapor-temuan"
+          }
+        },
+        {
+          "name": "Lapor Barang Hilang",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "id_kampus", "value": "KMP001", "type": "text" },
+                { "key": "id_lokasi", "value": "LKS00001", "type": "text" },
+                { "key": "nama_barang", "value": "Kunci Motor Honda", "type": "text" },
+                { "key": "kategori_barang", "value": "Aksesoris Kendaraan", "type": "text" },
+                { "key": "perkiraan_waktu_hilang", "value": "2026-12-28 10:00:00", "type": "text" },
+                { "key": "kontak_pelapor", "value": "081234567890", "type": "text" },
+                { "key": "deskripsi_detail", "value": "Gantungan kulit warna cokelat", "type": "text" },
+                { "key": "foto", "type": "file", "src": [] }
+              ]
+            },
+            "url": "{{base_url}}/lapor-hilang"
+          }
+        },
+        {
+          "name": "Tandai Pengumuman Hilang Selesai",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/lapor-hilang/PNG0000001/selesai"
+          }
+        },
+        {
+          "name": "Ajukan Klaim Barang",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nomor_identitas\": \"25.12.3691\",\n  \"jawaban_pengklaim\": \"Inisial N.A. warna putih\"\n}"
+            },
+            "url": "{{base_url}}/barang-temuan/BRG0000003/klaim"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Admin Kampus",
+      "item": [
+        {
+          "name": "Dashboard KPI Posko",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/admin/dashboard"
+          }
+        },
+        {
+          "name": "Daftar Gedung & Lokasi",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/admin/master/gedung"
+          }
+        },
+        {
+          "name": "Tambah Gedung & Lokasi",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama_gedung\": \"Gedung 4\",\n  \"lantai_zona\": \"Lantai 1 - Lobby\"\n}"
+            },
+            "url": "{{base_url}}/admin/master/gedung"
+          }
+        },
+        {
+          "name": "Daftar Posko Keamanan",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/admin/master/posko"
+          }
+        },
+        {
+          "name": "Daftar Loker",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/admin/master/loker"
+          }
+        },
+        {
+          "name": "Antrean Penitipan (Tahap 1)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/admin/serah-terima/tahap-1"
+          }
+        },
+        {
+          "name": "Proses Serah Terima Tahap 1",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "id_barang", "value": "BRG0000004", "type": "text" },
+                { "key": "id_loker", "value": "LKR00003", "type": "text" },
+                { "key": "catatan_berita_acara", "value": "Diterima di posko dalam kondisi baik", "type": "text" },
+                { "key": "foto_bukti", "type": "file", "src": [] }
+              ]
+            },
+            "url": "{{base_url}}/admin/serah-terima/tahap-1"
+          }
+        },
+        {
+          "name": "Daftar Klaim Kampus",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/admin/klaim"
+          }
+        },
+        {
+          "name": "Verifikasi Klaim (Setujui / Tolak)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status_klaim\": \"Disetujui\"\n}"
+            },
+            "url": "{{base_url}}/admin/klaim/KLM000000002/status"
+          }
+        },
+        {
+          "name": "Proses Serah Terima Tahap 2",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "kode_klaim", "value": "KLM000000002", "type": "text" },
+                { "key": "id_barang", "value": "BRG0000001", "type": "text" },
+                { "key": "catatan_berita_acara", "value": "Identitas terverifikasi, barang diserahkan", "type": "text" },
+                { "key": "foto_bukti", "type": "file", "src": [] }
+              ]
+            },
+            "url": "{{base_url}}/admin/serah-terima/tahap-2"
+          }
+        },
+        {
+          "name": "Input Klaim Non-Mahasiswa (Manual)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_barang\": \"BRG0000003\",\n  \"nama_pengklaim_umum\": \"Agus Santoso\",\n  \"no_hp_umum\": \"08560000099\",\n  \"jenis_identitas\": \"KTP\",\n  \"nomor_identitas\": \"3404011205950002\",\n  \"jawaban_pengklaim\": \"Inisial N.A. putih\"\n}"
+            },
+            "url": "{{base_url}}/admin/klaim/manual"
+          }
+        },
+        {
+          "name": "Daftar Laporan Barang Hilang Kampus",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/admin/pengumuman-hilang"
+          }
+        },
+        {
+          "name": "Monitoring & Retensi Barang",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/admin/retensi"
+          }
+        },
+        {
+          "name": "Audit Log Kampus",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/admin/audit-log"
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Super Admin",
+      "item": [
+        {
+          "name": "Statistik Sistem",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/superadmin/statistik"
+          }
+        },
+        {
+          "name": "Daftar Kampus Mitra",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/superadmin/kampus"
+          }
+        },
+        {
+          "name": "Tambah Kampus Mitra",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama_kampus\": \"Universitas Islam Indonesia\",\n  \"domain_email\": \"uii.ac.id\",\n  \"alamat_kota\": \"Yogyakarta\",\n  \"batas_simpan_hari\": 30\n}"
+            },
+            "url": "{{base_url}}/superadmin/kampus"
+          }
+        },
+        {
+          "name": "Daftar Admin Kampus",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/superadmin/admin-kampus"
+          }
+        }
+      ]
+    }
+  ]
+}

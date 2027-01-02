@@ -16,20 +16,20 @@
     </div>
 
     <!-- Tabs -->
-    <div class="mt-6 flex flex-wrap gap-2 border-b border-slate-200 pb-4">
+    <div class="tk-filter-pills mt-6 flex flex-wrap gap-2 border-b border-slate-200 pb-4">
         <a href="{{ route('mahasiswa.aktivitas', ['tab' => 'temuan']) }}"
-           class="inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition {{ $tab === 'temuan' ? 'bg-blue-600 text-white shadow-sm' : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50' }}">
-            <span>Laporan Temuan Saya</span>
+           class="inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition {{ $tab === 'temuan' ? 'bg-blue-600 text-white shadow-sm' : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50' }}">
+            <span>Laporan Temuan</span>
             <span class="rounded-full px-2 py-0.5 text-xs {{ $tab === 'temuan' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-700' }}">{{ $temuanList->count() }}</span>
         </a>
         <a href="{{ route('mahasiswa.aktivitas', ['tab' => 'klaim']) }}"
-           class="inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition {{ $tab === 'klaim' ? 'bg-blue-600 text-white shadow-sm' : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50' }}">
+           class="inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition {{ $tab === 'klaim' ? 'bg-blue-600 text-white shadow-sm' : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50' }}">
             <span>Klaim Saya</span>
             <span class="rounded-full px-2 py-0.5 text-xs {{ $tab === 'klaim' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-700' }}">{{ $klaimList->count() }}</span>
         </a>
         <a href="{{ route('mahasiswa.aktivitas', ['tab' => 'pengumuman']) }}"
-           class="inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition {{ $tab === 'pengumuman' ? 'bg-blue-600 text-white shadow-sm' : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50' }}">
-            <span>Pengumuman Hilang Saya</span>
+           class="tk-pill-span-2 inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition {{ $tab === 'pengumuman' ? 'bg-blue-600 text-white shadow-sm' : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50' }}">
+            <span>Pengumuman Hilang</span>
             <span class="rounded-full px-2 py-0.5 text-xs {{ $tab === 'pengumuman' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-700' }}">{{ $pengumumanList->count() }}</span>
         </a>
     </div>
@@ -44,9 +44,11 @@
             @else
                 <div class="grid gap-4 md:grid-cols-2">
                     @foreach ($temuanList as $item)
-                        <div class="flex gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-                            <img src="{{ ImagePrivacyService::publicUrl($item->foto_publik) }}" alt="{{ $item->nama_barang }}"
-                                 class="h-24 w-24 shrink-0 rounded-xl object-cover bg-slate-100">
+                        <div class="tk-responsive-row rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-sm">
+                            <div class="h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-slate-100">
+                                <img src="{{ ImagePrivacyService::publicUrl($item->foto_publik) }}" alt="{{ $item->nama_barang }}"
+                                     class="h-full w-full object-cover tk-blur-privacy">
+                            </div>
                             <div class="min-w-0 flex-1">
                                 <div class="flex flex-wrap items-center justify-between gap-2">
                                     <span class="font-mono text-xs font-semibold text-slate-500">{{ $item->id_barang }}</span>
@@ -81,12 +83,14 @@
             @else
                 <div class="space-y-4">
                     @foreach ($klaimList as $klaim)
-                        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                        <div class="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-sm">
                             <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
-                                <div class="flex gap-4">
-                                    <img src="{{ ImagePrivacyService::publicUrl($klaim->barangTemuan->foto_publik) }}"
-                                         alt="{{ $klaim->barangTemuan->nama_barang }}"
-                                         class="h-20 w-20 shrink-0 rounded-xl object-cover bg-slate-100">
+                                <div class="tk-responsive-row">
+                                    <div class="h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-slate-100">
+                                        <img src="{{ ImagePrivacyService::publicUrl($klaim->barangTemuan->foto_publik) }}"
+                                             alt="{{ $klaim->barangTemuan->nama_barang }}"
+                                             class="h-full w-full object-cover tk-blur-privacy">
+                                    </div>
                                     <div>
                                         <div class="flex flex-wrap items-center gap-2">
                                             <span class="font-mono text-xs font-semibold text-slate-500">{{ $klaim->kode_klaim }}</span>
@@ -136,8 +140,8 @@
             @else
                 <div class="grid gap-4 md:grid-cols-2">
                     @foreach ($pengumumanList as $item)
-                        <div class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-                            <div class="flex gap-4">
+                        <div class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-sm">
+                            <div class="tk-responsive-row">
                                 <img src="{{ ImagePrivacyService::publicUrl($item->foto_jelas) }}" alt="{{ $item->nama_barang }}"
                                      class="h-24 w-24 shrink-0 rounded-xl object-cover bg-slate-100">
                                 <div class="min-w-0 flex-1">

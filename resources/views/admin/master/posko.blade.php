@@ -5,6 +5,7 @@
 
 @section('content')
 <div x-data="{
+    ...tkTablePager({{ $poskoList->count() }}),
     createModal: {{ $errors->any() && old('_modal') === 'create' ? 'true' : 'false' }},
     editModal: false,
     editItem: { id_posko: '', nama_posko: '' },
@@ -12,12 +13,13 @@
         this.editItem = Object.assign({}, item);
         this.editModal = true;
     }
-}">
-    <div class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+}" class="flex-1 flex flex-col">
+    <div x-init="initPager($el)" class="flex-1 flex flex-col justify-between rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+        <div>
         <!-- Header Sejajar dengan Tombol Tambah Posko -->
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-6 py-4">
+        <div data-tk-card-header class="tk-card-head-row flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-4 py-4 sm:px-6">
             <div>
-                <h2 class="font-display text-lg font-bold text-slate-900">Daftar Posko Kampus ({{ $poskoList->total() }})</h2>
+                <h2 class="font-display text-lg font-bold text-slate-900">Daftar Posko Kampus ({{ $poskoList->count() }})</h2>
                 <p class="mt-0.5 text-xs text-slate-500">Titik layanan fisik penitipan dan pengambilan barang temuan.</p>
             </div>
             <button type="button" @click="createModal = true"
@@ -30,7 +32,7 @@
         </div>
 
         <div class="overflow-x-auto">
-            <table class="w-full text-left text-sm">
+            <table class="tk-mobile-table w-full text-left text-sm">
                 <thead class="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500">
                     <tr>
                         <th class="px-6 py-3.5">Kode</th>
@@ -48,16 +50,16 @@
                                 'nama_posko' => $p->nama_posko,
                             ];
                         @endphp
-                        <tr>
-                            <td class="px-6 py-4 font-mono text-xs font-semibold text-slate-600">{{ $p->id_posko }}</td>
-                            <td class="px-6 py-4 font-semibold text-slate-900">{{ $p->nama_posko }}</td>
-                            <td class="px-6 py-4 text-xs">
+                        <tr data-tk-row x-show="isRowVisible({{ $loop->index }})">
+                            <td data-label="Kode" class="px-6 py-4 font-mono text-xs font-semibold text-slate-600">{{ $p->id_posko }}</td>
+                            <td data-label="Nama Posko" class="px-6 py-4 font-semibold text-slate-900">{{ $p->nama_posko }}</td>
+                            <td data-label="Loker Kosong" class="px-6 py-4 text-xs">
                                 <span class="inline-flex rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 font-semibold text-emerald-700">
                                     {{ $p->loker_kosong_count }} Kosong
                                 </span>
                             </td>
-                            <td class="px-6 py-4 text-xs font-semibold text-slate-700">{{ $p->loker_count }} Unit</td>
-                            <td class="px-6 py-4 text-right whitespace-nowrap">
+                            <td data-label="Total Loker" class="px-6 py-4 text-xs font-semibold text-slate-700">{{ $p->loker_count }} Unit</td>
+                            <td data-label="Aksi" class="tk-cell-actions px-6 py-4 text-right whitespace-nowrap">
                                 <div class="inline-flex items-center gap-1.5">
                                     <button type="button"
                                             @click='openEdit(@json($payload))'
@@ -92,8 +94,9 @@
                 </tbody>
             </table>
         </div>
+        </div>
 
-        @include('partials.table-pager', ['paginator' => $poskoList])
+        @include('partials.table-pager')
     </div>
 
     <!-- Modal Tambah Posko -->

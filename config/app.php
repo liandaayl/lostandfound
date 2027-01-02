@@ -13,7 +13,11 @@ return [
     |
     */
 
-    'name' => env('APP_NAME', 'Laravel'),
+    'name' => env('APP_NAME', 'LostFound Campus'),
+
+    'developer_name' => env('APP_DEVELOPER_NAME', 'Tim Pengembang LostFound Campus'),
+    'developer_email' => env('APP_DEVELOPER_EMAIL', 'support@lostfoundcampus.id'),
+    'developer_phone' => env('APP_DEVELOPER_PHONE', '0811-0000-001'),
 
     /*
     |--------------------------------------------------------------------------
